@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#e9e9ec" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0c0c0e" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#7f1d1d" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#2a0505" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="data:," />
     <title>Rummy Scorekeeper</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -13,66 +13,69 @@
     <link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <style>
       :root {
-        --bg: #e9e9ec;
-        --bg-deep: #d7d7dd;
+        --bg: #a31621;
+        --bg-deep: #450a0a;
         --panel: #ffffff;
-        --panel-soft: #f4f4f6;
-        --ink: #16161a;
-        --ink-soft: #55555f;
-        --line: #cfcfd6;
-        --primary: #17171c;
-        --primary-dark: #000000;
+        --panel-soft: #fff1f2;
+        --ink: #1a0b0b;
+        --ink-soft: #6b2d2d;
+        --line: #e0a3a3;
+        --primary: #c1121f;
+        --primary-dark: #780000;
         --accent: #b91c1c;
-        --accent-soft: #fde8ea;
+        --accent-soft: #fecaca;
         --on-accent: #ffffff;
-        --safe-bg: #e4e4e7;
-        --safe-ink: #3f3f46;
-        --warn-bg: #fde8ea;
-        --warn-ink: #9f1239;
+        --safe-bg: #fecaca;
+        --safe-ink: #1a0b0b;
+        --warn-bg: #fecdd3;
+        --warn-ink: #881337;
         --warn-bar: #e11d48;
         --on-warn: #ffffff;
-        --danger-bg: #f8d7d3;
-        --danger-ink: #8f1d12;
-        --danger-bar: #b91c1c;
-        --lead-bg: #17171c;
+        --danger-bg: #fca5a5;
+        --danger-ink: #7f1d1d;
+        --danger-bar: #991b1b;
+        --lead-bg: #120505;
         --lead-ink: #ffffff;
-        --shadow: 0 2px 10px rgba(10, 10, 14, 0.12);
+        --shadow: 0 6px 22px rgba(20, 0, 0, 0.38);
         --radius: 14px;
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          --bg: #0c0c0e;
-          --bg-deep: #08080a;
-          --panel: #1a1a1e;
-          --panel-soft: #232328;
-          --ink: #f4f4f5;
-          --ink-soft: #a8a8b3;
-          --line: #34343c;
-          --primary: #c1272d;
-          --primary-dark: #a81f24;
+          --bg: #5f0f14;
+          --bg-deep: #1c0202;
+          --panel: #171010;
+          --panel-soft: #2b1517;
+          --ink: #fff5f5;
+          --ink-soft: #f0b8b8;
+          --line: #7a2a2e;
+          --primary: #dc2626;
+          --primary-dark: #991b1b;
           --accent: #f87171;
-          --accent-soft: #3a1416;
-          --on-accent: #2a0d0e;
-          --safe-bg: #26262c;
-          --safe-ink: #d4d4d8;
-          --warn-bg: #3d1a1e;
-          --warn-ink: #fda4af;
+          --accent-soft: #571116;
+          --on-accent: #ffffff;
+          --safe-bg: #2b1517;
+          --safe-ink: #fff5f5;
+          --warn-bg: #571116;
+          --warn-ink: #fecdd3;
           --warn-bar: #fb7185;
           --on-warn: #450a12;
-          --danger-bg: #3a1712;
-          --danger-ink: #fca5a5;
+          --danger-bg: #6b1212;
+          --danger-ink: #fecaca;
           --danger-bar: #ef4444;
-          --lead-bg: #c1272d;
+          --lead-bg: #dc2626;
           --lead-ink: #ffffff;
-          --shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+          --shadow: 0 6px 22px rgba(0, 0, 0, 0.55);
         }
+      }
+      @media (prefers-color-scheme: dark) {
+        body { background: radial-gradient(120% 70% at 50% 0%, #8f1620 0%, var(--bg) 42%, var(--bg-deep) 100%); }
       }
       * { box-sizing: border-box; }
       html { -webkit-text-size-adjust: 100%; }
       body {
         margin: 0;
         font-family: "Public Sans", system-ui, -apple-system, sans-serif;
-        background: linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
+        background: radial-gradient(120% 70% at 50% 0%, #c81e2b 0%, var(--bg) 38%, var(--bg-deep) 100%);
         background-attachment: fixed;
         color: var(--ink);
         min-height: 100vh;
@@ -92,13 +95,13 @@
       /* ---------- Share line ---------- */
       .share-line {
         display: flex; align-items: center; gap: 10px;
-        background: var(--panel); border: 1px solid var(--line);
-        border-radius: 18px; padding: 8px 6px 8px 16px;
+        background: #120505; border: 1.5px solid #000;
+        border-radius: 18px; padding: 8px 6px 8px 16px; color: #fff;
         box-shadow: var(--shadow); margin-bottom: 16px;
         font-size: 0.9rem;
       }
-      .share-line .share-text { flex: 1; min-width: 0; color: var(--ink-soft); line-height: 1.45; overflow-wrap: anywhere; }
-      .share-line .share-text b { color: var(--primary); font-weight: 700; }
+      .share-line .share-text { flex: 1; min-width: 0; color: #fecaca; line-height: 1.45; overflow-wrap: anywhere; }
+      .share-line .share-text b { color: #ffffff; font-weight: 700; }
       .share-line button {
         min-height: 44px; padding: 8px 18px; border: none; border-radius: 999px;
         background: var(--primary); color: #fff; font-weight: 700; font-size: 0.9rem;
@@ -107,29 +110,35 @@
       .share-line button:active { background: var(--primary-dark); }
 
       /* ---------- Setup ---------- */
-      .setup-head { margin: 8px 0 18px; }
-      .setup-head h1 { font-size: 2rem; line-height: 1.1; }
-      .setup-head p { margin: 8px 0 0; color: var(--ink-soft); font-size: 1rem; line-height: 1.45; }
+      .setup-head { margin: 8px 0 18px; color: #ffffff; }
+      .setup-head::before {
+        content: "\2665  \2660  \2666  \2663"; display: block;
+        font-size: 1.05rem; letter-spacing: 0.35em; margin-bottom: 8px; color: #fecaca;
+      }
+      .setup-head h1 { font-size: 2.15rem; line-height: 1.1; text-shadow: 0 2px 10px rgba(0,0,0,0.35); }
+      .setup-head p { margin: 8px 0 0; color: #ffe4e6; font-size: 1rem; line-height: 1.45; }
       .card {
         background: var(--panel);
-        border: 1px solid var(--line);
+        border: 1.5px solid var(--line);
+        border-top: 6px solid var(--primary);
         border-radius: var(--radius);
         box-shadow: var(--shadow);
         padding: 18px;
         margin-bottom: 16px;
       }
       .card h2 { font-size: 1.15rem; margin-bottom: 12px; }
+      .card h2::before { content: "\2665 "; color: var(--primary); }
       .card h2 .hint { font-family: "Public Sans", sans-serif; font-size: 0.82rem; font-weight: 500; color: var(--ink-soft); margin-left: 6px; }
 
       .stepper { display: flex; align-items: center; gap: 14px; }
       .stepper button {
         width: 48px; height: 48px; border-radius: 50%;
-        border: 2px solid var(--primary); background: var(--panel);
-        color: var(--primary); font-size: 1.5rem; font-weight: 700; line-height: 1;
+        border: 2px solid #120505; background: #120505;
+        color: #ffffff; font-size: 1.5rem; font-weight: 700; line-height: 1;
         display: flex; align-items: center; justify-content: center;
       }
       .stepper button:disabled { opacity: 0.35; cursor: default; }
-      .stepper .count { font-family: "Zilla Slab", serif; font-size: 2rem; font-weight: 700; min-width: 2ch; text-align: center; }
+      .stepper .count { font-family: "Zilla Slab", serif; font-size: 2rem; font-weight: 700; color: var(--primary); min-width: 2ch; text-align: center; }
       .stepper .count-label { color: var(--ink-soft); font-size: 0.9rem; }
 
       .name-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -138,7 +147,7 @@
       .name-field input, .par-input {
         width: 100%; min-height: 46px; padding: 10px 12px;
         border: 1.5px solid var(--line); border-radius: 10px;
-        background: var(--panel-soft); color: var(--ink); font-size: 1rem;
+        background: var(--panel-soft); color: var(--ink); font-size: 1rem; font-weight: 600;
       }
       .name-field input:focus, .par-input:focus { outline: 2px solid var(--primary); outline-offset: 1px; border-color: var(--primary); }
 
@@ -149,16 +158,16 @@
       .par-chips button {
         min-height: 44px; padding: 8px 14px; border-radius: 999px;
         border: 1.5px solid var(--line); background: var(--panel-soft);
-        color: var(--ink); font-weight: 600; font-size: 0.92rem;
+        color: var(--ink); font-weight: 700; font-size: 0.92rem;
       }
-      .par-chips button.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+      .par-chips button.active { border-color: var(--primary-dark); background: var(--primary); color: #ffffff; box-shadow: 0 3px 10px rgba(120, 0, 0, 0.4); }
       .par-note { margin: 10px 0 0; font-size: 0.88rem; color: var(--ink-soft); line-height: 1.45; }
 
       .btn-primary {
-        width: 100%; min-height: 54px; border: none; border-radius: 12px;
-        background: var(--primary); color: #fff;
-        font-size: 1.08rem; font-weight: 700; letter-spacing: 0.01em;
-        box-shadow: var(--shadow);
+        width: 100%; min-height: 56px; border: 1.5px solid var(--primary-dark); border-radius: 12px;
+        background: linear-gradient(180deg, #e02424 0%, var(--primary) 55%, var(--primary-dark) 130%); color: #fff;
+        font-size: 1.12rem; font-weight: 700; letter-spacing: 0.01em;
+        box-shadow: 0 8px 22px rgba(60, 0, 0, 0.45);
       }
       .btn-primary:active { background: var(--primary-dark); }
       .btn-primary:disabled { opacity: 0.45; cursor: default; box-shadow: none; }
@@ -167,7 +176,7 @@
       .legend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 0.85rem; color: var(--ink-soft); }
       .legend span { display: inline-flex; align-items: center; gap: 6px; }
       .dot { width: 12px; height: 12px; border-radius: 50%; flex: none; }
-      .dot.lead { background: var(--primary); }
+      .dot.lead { background: var(--lead-bg); box-shadow: inset 0 0 0 2px var(--primary); }
       .dot.safe { background: var(--safe-ink); }
       .dot.warn { background: var(--warn-bar); }
       .dot.danger { background: var(--danger-bar); }
@@ -179,33 +188,34 @@
       }
       .chip {
         display: inline-flex; align-items: center; gap: 6px;
-        background: var(--panel); border: 1px solid var(--line);
+        background: var(--panel); border: 1.5px solid var(--line);
         border-radius: 999px; padding: 7px 13px;
         font-size: 0.88rem; font-weight: 600; box-shadow: var(--shadow);
       }
       .chip b { font-family: "Zilla Slab", serif; }
-      .chip.accent { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+      .chip.accent { border-color: var(--primary-dark); background: var(--primary); color: #ffffff; }
       .spacer { flex: 1; }
       .btn-ghost {
         min-height: 44px; padding: 8px 14px; border-radius: 10px;
         border: 1.5px solid var(--line); background: var(--panel);
-        color: var(--ink); font-weight: 600; font-size: 0.9rem;
+        color: var(--ink); font-weight: 700; font-size: 0.9rem;
       }
       .btn-ghost.danger-armed { border-color: var(--danger-bar); color: var(--danger-ink); background: var(--danger-bg); }
 
       .banner {
         border-radius: var(--radius); padding: 18px; margin-bottom: 16px;
-        background: var(--accent-soft); border: 2px solid var(--accent);
-        text-align: center;
+        background: linear-gradient(180deg, #b91c1c 0%, #7f1d1d 100%);
+        border: 2px solid #fecaca; color: #ffffff;
+        text-align: center; box-shadow: var(--shadow);
       }
       .banner .trophy { font-size: 2rem; line-height: 1; }
       .banner h2 { font-size: 1.5rem; margin: 6px 0 4px; }
-      .banner p { margin: 0 0 14px; color: var(--ink-soft); font-size: 0.95rem; }
+      .banner p { margin: 0 0 14px; color: #ffe4e6; font-size: 0.95rem; }
       .banner .row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
       .banner button { min-height: 46px; padding: 10px 20px; border-radius: 10px; font-weight: 700; font-size: 0.95rem; }
-      .banner .again { background: var(--primary); color: #fff; border: none; }
-      .banner .keep { background: transparent; border: 1.5px solid var(--accent); color: var(--accent); }
-      .ls-extend { margin-top: 14px; text-align: left; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+      .banner .again { background: #120505; color: #fff; border: 1.5px solid #000; }
+      .banner .keep { background: transparent; border: 1.5px solid #ffffff; color: #ffffff; }
+      .ls-extend { margin-top: 14px; text-align: left; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
       .ls-extend label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--ink-soft); margin-bottom: 4px; }
       .ls-extend .par-row { align-items: flex-end; }
       .ls-extend .err { margin-top: 8px; }
@@ -227,9 +237,10 @@
         background: var(--panel-soft); border: 1.5px solid var(--line); color: var(--ink-soft);
         align-self: center;
       }
+      .player-row.is-leader { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary), var(--shadow); }
       .player-row.is-leader .rank { background: var(--lead-bg); border-color: var(--lead-bg); color: var(--lead-ink); }
       .pname { font-weight: 700; font-size: 1.08rem; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-      .ptotal { font-family: "Zilla Slab", serif; font-weight: 700; font-size: 1.6rem; line-height: 1; }
+      .ptotal { font-family: "Zilla Slab", serif; font-weight: 700; font-size: 1.6rem; line-height: 1; color: var(--primary); }
       .ptotal small { font-size: 0.8rem; font-family: "Public Sans", sans-serif; font-weight: 600; color: var(--ink-soft); }
       .badge {
         display: inline-block; font-size: 0.72rem; font-weight: 700;
@@ -237,7 +248,7 @@
         padding: 3px 9px; border-radius: 999px; margin-left: 8px; vertical-align: 3px;
       }
       .badge.leader { background: var(--lead-bg); color: var(--lead-ink); }
-      .badge.dealer { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); }
+      .badge.dealer { background: var(--primary); color: #ffffff; border: 1px solid var(--primary-dark); }
       .badge.warn { background: var(--warn-bar); color: var(--on-warn); }
       .badge.danger { background: var(--danger-ink); color: var(--panel); }
       .badge.out { background: var(--danger-ink); color: var(--panel); }
@@ -246,7 +257,7 @@
       @media (prefers-color-scheme: dark) {
         .player-row.zone-warn .bar-track, .player-row.zone-danger .bar-track, .player-row.zone-out .bar-track { background: rgba(0,0,0,0.3); }
       }
-      .bar-fill { height: 100%; border-radius: 999px; background: var(--primary); transition: width 0.35s ease; }
+      .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #120505, var(--primary)); transition: width 0.35s ease; }
       .bar-fill.warn { background: var(--warn-bar); }
       .bar-fill.danger, .bar-fill.out { background: var(--danger-bar); }
       .sub-line { display: flex; justify-content: space-between; gap: 8px; margin-top: 7px; font-size: 0.82rem; color: var(--ink-soft); }
@@ -279,6 +290,7 @@
         padding: 9px 4px; text-align: center; font-size: 0.92rem;
         border-bottom: 1px solid var(--line);
       }
+      table.history thead th { background: var(--primary); color: #ffffff; }
       table.history th { font-size: 0.78rem; color: var(--ink-soft); font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       table.history td { font-family: "Zilla Slab", serif; font-weight: 600; }
       table.history td.rnd, table.history th.rnd { width: 52px; font-family: "Public Sans", sans-serif; }
@@ -286,7 +298,7 @@
       table.history td.cell { cursor: pointer; border-radius: 6px; }
       table.history td.cell:active { background: var(--panel-soft); }
       table.history td.zero { color: var(--ink-soft); }
-      table.history tfoot td { font-weight: 700; font-size: 1rem; border-bottom: none; border-top: 2px solid var(--primary); }
+      table.history tfoot td { font-weight: 700; font-size: 1rem; border-bottom: none; border-top: 3px solid var(--primary); color: var(--primary); }
       table.history tfoot td.tot-warn { color: var(--warn-ink); }
       table.history tfoot td.tot-danger { color: var(--danger-ink); }
       .del-round {
@@ -309,14 +321,14 @@
       /* ---------- Scorer / Gamer view toggle ---------- */
       .view-toggle {
         display: flex; gap: 4px; padding: 4px;
-        background: var(--panel); border: 1px solid var(--line);
+        background: #120505; border: 1.5px solid #000;
         border-radius: 999px; box-shadow: var(--shadow);
         margin-bottom: 14px;
       }
       .view-toggle button {
         flex: 1; min-height: 46px; padding: 8px 12px;
         border: none; border-radius: 999px; background: transparent;
-        color: var(--ink-soft); font-weight: 700; font-size: 1rem;
+        color: #fecaca; font-weight: 700; font-size: 1rem;
       }
       .view-toggle button.active { background: var(--primary); color: #fff; }
       /* Gamer view is read-only: every scoring control disappears */
@@ -339,12 +351,13 @@
       .money-line .paid b { font-family: "Zilla Slab", serif; font-size: 0.95rem; }
       .btn-reenter {
         min-height: 40px; padding: 8px 14px; border-radius: 10px;
-        border: none; background: var(--accent); color: var(--on-accent);
+        border: 1.5px solid var(--primary-dark); background: var(--primary); color: #ffffff;
         font-weight: 700; font-size: 0.88rem; box-shadow: var(--shadow);
       }
       .btn-reenter:active { filter: brightness(0.92); }
       table.money { width: 100%; border-collapse: collapse; }
       table.money th, table.money td { padding: 8px 4px; font-size: 0.92rem; border-bottom: 1px solid var(--line); text-align: left; }
+      table.money thead th { background: var(--primary); color: #ffffff; padding: 8px 6px; }
       table.money th { font-size: 0.78rem; color: var(--ink-soft); font-weight: 700; }
       table.money th.num, table.money td.num { text-align: right; }
       table.money td.amt { font-family: "Zilla Slab", serif; font-weight: 700; }
@@ -359,7 +372,7 @@
       /* ---------- Declare winner & game summary ---------- */
       .btn-declare {
         min-height: 44px; padding: 8px 16px; border-radius: 10px;
-        border: none; background: var(--accent); color: var(--on-accent);
+        border: 1.5px solid var(--primary-dark); background: var(--primary); color: #ffffff;
         font-weight: 700; font-size: 0.9rem; box-shadow: var(--shadow);
         white-space: nowrap;
       }
@@ -369,15 +382,17 @@
       .money-meta { font-size: 0.9rem; color: var(--ink-soft); margin: 0 0 10px; }
       .money-meta b { color: var(--ink); font-family: "Zilla Slab", serif; }
       .summary-result {
-        border: 2px solid var(--accent); background: var(--accent-soft);
+        border: 2px solid var(--primary-dark); color: #ffffff;
+        background: linear-gradient(180deg, #b91c1c 0%, #7f1d1d 100%);
         border-radius: 12px; padding: 14px 16px; margin-bottom: 16px; text-align: center;
       }
       .summary-result .sr-title { font-family: "Zilla Slab", serif; font-weight: 700; font-size: 1.3rem; margin: 0 0 4px; }
-      .summary-result .sr-sub { margin: 0; font-size: 0.92rem; color: var(--ink-soft); line-height: 1.5; }
+      .summary-result .sr-sub { margin: 0; font-size: 0.92rem; color: #ffe4e6; line-height: 1.5; }
       .summary-sub { font-size: 1rem; margin: 18px 0 10px; }
       .btn-save-image {
         width: 100%; min-height: 50px; margin-top: 16px; border: none; border-radius: 12px;
-        background: var(--primary); color: #fff; font-size: 1rem; font-weight: 700;
+        background: linear-gradient(180deg, #e02424 0%, var(--primary) 55%, var(--primary-dark) 130%);
+        border: 1.5px solid var(--primary-dark); color: #fff; font-size: 1rem; font-weight: 700;
         box-shadow: var(--shadow);
       }
       .btn-save-image:active { background: var(--primary-dark); }
@@ -415,19 +430,19 @@
 
       /* ---------- Mouse affordances (desktop) ---------- */
       @media (hover: hover) {
-        .btn-primary:hover { background: var(--primary-dark); }
+        .btn-primary:hover { filter: brightness(1.08); }
         .share-line button:hover { background: var(--primary-dark); }
         .btn-ghost:hover { border-color: var(--primary); color: var(--primary); }
         .btn-ghost.danger-armed:hover { border-color: var(--danger-bar); color: var(--danger-ink); }
-        .stepper button:hover:not(:disabled) { background: var(--panel-soft); }
+        .stepper button:hover:not(:disabled) { background: var(--primary); border-color: var(--primary-dark); }
         .par-chips button:hover { border-color: var(--accent); }
         table.history td.cell:hover { background: var(--panel-soft); }
         .del-round:hover { color: var(--danger-ink); background: var(--danger-bg); }
         .btn-reenter:hover { filter: brightness(1.07); }
         .btn-declare:hover:not(:disabled) { filter: brightness(1.07); }
-        .btn-save-image:hover { background: var(--primary-dark); }
-        .btn-share-img:hover { background: var(--primary-dark); }
-        .view-toggle button:hover:not(.active) { color: var(--primary); }
+        .btn-save-image:hover { filter: brightness(1.08); }
+        .btn-share-img:hover { filter: brightness(1.08); }
+        .view-toggle button:hover:not(.active) { color: #ffffff; }
       }
 
       /* ---------- Short landscape screens (folded Duo / phones sideways) ---------- */
@@ -549,7 +564,7 @@
         </div>
         </div>
 
-        <button type="button" class="btn-primary" id="startBtn">Start game ♠</button>
+        <button type="button" class="btn-primary" id="startBtn">♥ Start game ♠</button>
 
         <div class="card" style="margin-top:16px;">
           <div class="legend">
@@ -1934,8 +1949,8 @@
           var ctx = canvas.getContext("2d");
           ctx.scale(scale, scale);
 
-          var ink = "#16161a", soft = "#55555f", primary = "#17171c",
-              accent = "#b91c1c", accentSoft = "#fde8ea", line = "#cfcfd6", panelSoft = "#f4f4f6";
+          var ink = "#1a0b0b", soft = "#6b2d2d", primary = "#991b1b",
+              accent = "#b91c1c", accentSoft = "#fecaca", line = "#e0a3a3", panelSoft = "#fff1f2";
           var serif = '"Zilla Slab", Georgia, serif';
           var sans = '"Public Sans", Helvetica, Arial, sans-serif';
 
@@ -1949,7 +1964,7 @@
           ctx.font = "700 27px " + serif;
           ctx.textAlign = "left";
           ctx.textBaseline = "alphabetic";
-          ctx.fillText("Rummy Scorekeeper", pad, 44);
+          ctx.fillText("\u2665 Rummy Scorekeeper \u2660", pad, 44);
           ctx.fillStyle = "rgba(255,255,255,0.85)";
           ctx.font = "500 14px " + sans;
           ctx.fillText("Game summary · " + dateStr, pad, 72);
