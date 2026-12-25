@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#e9efe0" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0d2013" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#e9e9ec" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c0c0e" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="data:," />
     <title>Rummy Scorekeeper</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -13,52 +13,56 @@
     <link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <style>
       :root {
-        --bg: #e9efe0;
-        --bg-deep: #dce6cd;
+        --bg: #e9e9ec;
+        --bg-deep: #d7d7dd;
         --panel: #ffffff;
-        --panel-soft: #f5f7ee;
-        --ink: #1c2b1e;
-        --ink-soft: #4c5c4e;
-        --line: #ccd6bd;
-        --felt: #17613a;
-        --felt-dark: #0f4a2b;
-        --gold: #a97b0f;
-        --gold-soft: #f7ecd2;
-        --safe-bg: #e3f2e4;
-        --safe-ink: #1d6b35;
-        --warn-bg: #fdf0d3;
-        --warn-ink: #92600a;
-        --warn-bar: #d99a16;
-        --danger-bg: #fbe0dc;
-        --danger-ink: #a52a1c;
-        --danger-bar: #d84a35;
-        --lead-bg: #17613a;
+        --panel-soft: #f4f4f6;
+        --ink: #16161a;
+        --ink-soft: #55555f;
+        --line: #cfcfd6;
+        --primary: #17171c;
+        --primary-dark: #000000;
+        --accent: #b91c1c;
+        --accent-soft: #fde8ea;
+        --on-accent: #ffffff;
+        --safe-bg: #e4e4e7;
+        --safe-ink: #3f3f46;
+        --warn-bg: #fde8ea;
+        --warn-ink: #9f1239;
+        --warn-bar: #e11d48;
+        --on-warn: #ffffff;
+        --danger-bg: #f8d7d3;
+        --danger-ink: #8f1d12;
+        --danger-bar: #b91c1c;
+        --lead-bg: #17171c;
         --lead-ink: #ffffff;
-        --shadow: 0 2px 10px rgba(23, 48, 28, 0.10);
+        --shadow: 0 2px 10px rgba(10, 10, 14, 0.12);
         --radius: 14px;
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          --bg: #0d2013;
-          --bg-deep: #0a1a0f;
-          --panel: #17301f;
-          --panel-soft: #1d3a27;
-          --ink: #edf4e8;
-          --ink-soft: #a9bda6;
-          --line: #2c4a34;
-          --felt: #2e8b57;
-          --felt-dark: #1f6b41;
-          --gold: #e0b84f;
-          --gold-soft: #3a3115;
-          --safe-bg: #1d4028;
-          --safe-ink: #8fd79b;
-          --warn-bg: #4a3a12;
-          --warn-ink: #f2cd72;
-          --warn-bar: #e0aa2e;
-          --danger-bg: #4d211b;
-          --danger-ink: #f49a8a;
-          --danger-bar: #e2604c;
-          --lead-bg: #2e8b57;
+          --bg: #0c0c0e;
+          --bg-deep: #08080a;
+          --panel: #1a1a1e;
+          --panel-soft: #232328;
+          --ink: #f4f4f5;
+          --ink-soft: #a8a8b3;
+          --line: #34343c;
+          --primary: #c1272d;
+          --primary-dark: #a81f24;
+          --accent: #f87171;
+          --accent-soft: #3a1416;
+          --on-accent: #2a0d0e;
+          --safe-bg: #26262c;
+          --safe-ink: #d4d4d8;
+          --warn-bg: #3d1a1e;
+          --warn-ink: #fda4af;
+          --warn-bar: #fb7185;
+          --on-warn: #450a12;
+          --danger-bg: #3a1712;
+          --danger-ink: #fca5a5;
+          --danger-bar: #ef4444;
+          --lead-bg: #c1272d;
           --lead-ink: #ffffff;
           --shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
         }
@@ -83,7 +87,7 @@
       button, input, select { font: inherit; }
       button { cursor: pointer; }
       button, input { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
-      :focus-visible { outline: 2px solid var(--felt); outline-offset: 2px; }
+      :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 
       /* ---------- Share line ---------- */
       .share-line {
@@ -94,13 +98,13 @@
         font-size: 0.9rem;
       }
       .share-line .share-text { flex: 1; min-width: 0; color: var(--ink-soft); line-height: 1.45; overflow-wrap: anywhere; }
-      .share-line .share-text b { color: var(--felt); font-weight: 700; }
+      .share-line .share-text b { color: var(--primary); font-weight: 700; }
       .share-line button {
         min-height: 44px; padding: 8px 18px; border: none; border-radius: 999px;
-        background: var(--felt); color: #fff; font-weight: 700; font-size: 0.9rem;
+        background: var(--primary); color: #fff; font-weight: 700; font-size: 0.9rem;
         white-space: nowrap;
       }
-      .share-line button:active { background: var(--felt-dark); }
+      .share-line button:active { background: var(--primary-dark); }
 
       /* ---------- Setup ---------- */
       .setup-head { margin: 8px 0 18px; }
@@ -120,8 +124,8 @@
       .stepper { display: flex; align-items: center; gap: 14px; }
       .stepper button {
         width: 48px; height: 48px; border-radius: 50%;
-        border: 2px solid var(--felt); background: var(--panel);
-        color: var(--felt); font-size: 1.5rem; font-weight: 700; line-height: 1;
+        border: 2px solid var(--primary); background: var(--panel);
+        color: var(--primary); font-size: 1.5rem; font-weight: 700; line-height: 1;
         display: flex; align-items: center; justify-content: center;
       }
       .stepper button:disabled { opacity: 0.35; cursor: default; }
@@ -136,7 +140,7 @@
         border: 1.5px solid var(--line); border-radius: 10px;
         background: var(--panel-soft); color: var(--ink); font-size: 1rem;
       }
-      .name-field input:focus, .par-input:focus { outline: 2px solid var(--felt); outline-offset: 1px; border-color: var(--felt); }
+      .name-field input:focus, .par-input:focus { outline: 2px solid var(--primary); outline-offset: 1px; border-color: var(--primary); }
 
       .par-row { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; }
       .par-row .par-field { flex: 1 1 140px; }
@@ -147,23 +151,23 @@
         border: 1.5px solid var(--line); background: var(--panel-soft);
         color: var(--ink); font-weight: 600; font-size: 0.92rem;
       }
-      .par-chips button.active { border-color: var(--gold); background: var(--gold-soft); color: var(--gold); }
+      .par-chips button.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
       .par-note { margin: 10px 0 0; font-size: 0.88rem; color: var(--ink-soft); line-height: 1.45; }
 
       .btn-primary {
         width: 100%; min-height: 54px; border: none; border-radius: 12px;
-        background: var(--felt); color: #fff;
+        background: var(--primary); color: #fff;
         font-size: 1.08rem; font-weight: 700; letter-spacing: 0.01em;
         box-shadow: var(--shadow);
       }
-      .btn-primary:active { background: var(--felt-dark); }
+      .btn-primary:active { background: var(--primary-dark); }
       .btn-primary:disabled { opacity: 0.45; cursor: default; box-shadow: none; }
       .entry-field input:disabled { opacity: 0.55; }
 
       .legend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 0.85rem; color: var(--ink-soft); }
       .legend span { display: inline-flex; align-items: center; gap: 6px; }
       .dot { width: 12px; height: 12px; border-radius: 50%; flex: none; }
-      .dot.lead { background: var(--felt); }
+      .dot.lead { background: var(--primary); }
       .dot.safe { background: var(--safe-ink); }
       .dot.warn { background: var(--warn-bar); }
       .dot.danger { background: var(--danger-bar); }
@@ -180,7 +184,7 @@
         font-size: 0.88rem; font-weight: 600; box-shadow: var(--shadow);
       }
       .chip b { font-family: "Zilla Slab", serif; }
-      .chip.gold { border-color: var(--gold); background: var(--gold-soft); color: var(--gold); }
+      .chip.accent { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
       .spacer { flex: 1; }
       .btn-ghost {
         min-height: 44px; padding: 8px 14px; border-radius: 10px;
@@ -191,7 +195,7 @@
 
       .banner {
         border-radius: var(--radius); padding: 18px; margin-bottom: 16px;
-        background: var(--gold-soft); border: 2px solid var(--gold);
+        background: var(--accent-soft); border: 2px solid var(--accent);
         text-align: center;
       }
       .banner .trophy { font-size: 2rem; line-height: 1; }
@@ -199,8 +203,8 @@
       .banner p { margin: 0 0 14px; color: var(--ink-soft); font-size: 0.95rem; }
       .banner .row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
       .banner button { min-height: 46px; padding: 10px 20px; border-radius: 10px; font-weight: 700; font-size: 0.95rem; }
-      .banner .again { background: var(--felt); color: #fff; border: none; }
-      .banner .keep { background: transparent; border: 1.5px solid var(--gold); color: var(--gold); }
+      .banner .again { background: var(--primary); color: #fff; border: none; }
+      .banner .keep { background: transparent; border: 1.5px solid var(--accent); color: var(--accent); }
       .ls-extend { margin-top: 14px; text-align: left; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
       .ls-extend label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--ink-soft); margin-bottom: 4px; }
       .ls-extend .par-row { align-items: flex-end; }
@@ -233,16 +237,16 @@
         padding: 3px 9px; border-radius: 999px; margin-left: 8px; vertical-align: 3px;
       }
       .badge.leader { background: var(--lead-bg); color: var(--lead-ink); }
-      .badge.dealer { background: var(--gold-soft); color: var(--gold); border: 1px solid var(--gold); }
-      .badge.warn { background: var(--warn-bar); color: #fff; }
-      .badge.danger { background: var(--danger-bar); color: #fff; }
-      .badge.out { background: var(--danger-ink); color: #fff; }
+      .badge.dealer { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); }
+      .badge.warn { background: var(--warn-bar); color: var(--on-warn); }
+      .badge.danger { background: var(--danger-ink); color: var(--panel); }
+      .badge.out { background: var(--danger-ink); color: var(--panel); }
       .bar-track { height: 9px; border-radius: 999px; background: var(--panel-soft); border: 1px solid var(--line); margin-top: 10px; overflow: hidden; }
       .player-row.zone-warn .bar-track, .player-row.zone-danger .bar-track, .player-row.zone-out .bar-track { background: rgba(255,255,255,0.45); }
       @media (prefers-color-scheme: dark) {
         .player-row.zone-warn .bar-track, .player-row.zone-danger .bar-track, .player-row.zone-out .bar-track { background: rgba(0,0,0,0.3); }
       }
-      .bar-fill { height: 100%; border-radius: 999px; background: var(--felt); transition: width 0.35s ease; }
+      .bar-fill { height: 100%; border-radius: 999px; background: var(--primary); transition: width 0.35s ease; }
       .bar-fill.warn { background: var(--warn-bar); }
       .bar-fill.danger, .bar-fill.out { background: var(--danger-bar); }
       .sub-line { display: flex; justify-content: space-between; gap: 8px; margin-top: 7px; font-size: 0.82rem; color: var(--ink-soft); }
@@ -258,7 +262,7 @@
         font-size: 1.15rem; font-weight: 600; text-align: center;
         font-family: "Zilla Slab", serif;
       }
-      .entry-field input:focus { outline: 2px solid var(--felt); outline-offset: 1px; border-color: var(--felt); }
+      .entry-field input:focus { outline: 2px solid var(--primary); outline-offset: 1px; border-color: var(--primary); }
       .entry-field input.invalid { border-color: var(--danger-bar); background: var(--danger-bg); }
       .entry-field.is-out label { color: var(--danger-ink); }
       .entry-field.is-out input {
@@ -282,7 +286,7 @@
       table.history td.cell { cursor: pointer; border-radius: 6px; }
       table.history td.cell:active { background: var(--panel-soft); }
       table.history td.zero { color: var(--ink-soft); }
-      table.history tfoot td { font-weight: 700; font-size: 1rem; border-bottom: none; border-top: 2px solid var(--felt); }
+      table.history tfoot td { font-weight: 700; font-size: 1rem; border-bottom: none; border-top: 2px solid var(--primary); }
       table.history tfoot td.tot-warn { color: var(--warn-ink); }
       table.history tfoot td.tot-danger { color: var(--danger-ink); }
       .del-round {
@@ -294,7 +298,7 @@
       td.cell input.edit {
         width: 100%; min-height: 36px; text-align: center;
         font-family: "Zilla Slab", serif; font-weight: 700; font-size: 1rem;
-        border: 1.5px solid var(--felt); border-radius: 6px;
+        border: 1.5px solid var(--primary); border-radius: 6px;
         background: var(--panel); color: var(--ink); padding: 2px;
       }
       .empty-note { color: var(--ink-soft); font-size: 0.92rem; text-align: center; padding: 14px 0 6px; margin: 0; }
@@ -314,7 +318,7 @@
         border: none; border-radius: 999px; background: transparent;
         color: var(--ink-soft); font-weight: 700; font-size: 1rem;
       }
-      .view-toggle button.active { background: var(--felt); color: #fff; }
+      .view-toggle button.active { background: var(--primary); color: #fff; }
       /* Gamer view is read-only: every scoring control disappears */
       #gameView.view-gamer .scorer-only { display: none !important; }
       table.history td.round-winner {
@@ -335,7 +339,7 @@
       .money-line .paid b { font-family: "Zilla Slab", serif; font-size: 0.95rem; }
       .btn-reenter {
         min-height: 40px; padding: 8px 14px; border-radius: 10px;
-        border: none; background: var(--gold); color: #fff;
+        border: none; background: var(--accent); color: var(--on-accent);
         font-weight: 700; font-size: 0.88rem; box-shadow: var(--shadow);
       }
       .btn-reenter:active { filter: brightness(0.92); }
@@ -344,28 +348,28 @@
       table.money th { font-size: 0.78rem; color: var(--ink-soft); font-weight: 700; }
       table.money th.num, table.money td.num { text-align: right; }
       table.money td.amt { font-family: "Zilla Slab", serif; font-weight: 700; }
-      table.money tfoot td { border-bottom: none; border-top: 2px solid var(--gold); font-weight: 700; }
-      table.money tfoot td.amt { color: var(--gold); font-size: 1.05rem; }
+      table.money tfoot td { border-bottom: none; border-top: 2px solid var(--accent); font-weight: 700; }
+      table.money tfoot td.amt { color: var(--accent); font-size: 1.05rem; }
       .log-list { list-style: none; margin: 12px 0 0; padding: 0; font-size: 0.88rem; color: var(--ink-soft); }
       .log-list li { padding: 7px 0; border-top: 1px dashed var(--line); line-height: 1.45; }
       .log-list li b { color: var(--ink); }
-      table.history tr.adj td { font-size: 0.82rem; color: var(--gold); font-family: "Public Sans", sans-serif; font-weight: 600; background: var(--gold-soft); }
-      table.history tr.adj td.rnd { color: var(--gold); font-size: 0.72rem; }
+      table.history tr.adj td { font-size: 0.82rem; color: var(--accent); font-family: "Public Sans", sans-serif; font-weight: 600; background: var(--accent-soft); }
+      table.history tr.adj td.rnd { color: var(--accent); font-size: 0.72rem; }
 
       /* ---------- Declare winner & game summary ---------- */
       .btn-declare {
         min-height: 44px; padding: 8px 16px; border-radius: 10px;
-        border: none; background: var(--gold); color: #fff;
+        border: none; background: var(--accent); color: var(--on-accent);
         font-weight: 700; font-size: 0.9rem; box-shadow: var(--shadow);
         white-space: nowrap;
       }
       .btn-declare:active { filter: brightness(0.92); }
       .btn-declare:disabled { opacity: 0.45; cursor: default; box-shadow: none; }
-      .btn-declare.armed { background: var(--danger-bar); }
+      .btn-declare.armed { background: var(--danger-bar); color: var(--panel); }
       .money-meta { font-size: 0.9rem; color: var(--ink-soft); margin: 0 0 10px; }
       .money-meta b { color: var(--ink); font-family: "Zilla Slab", serif; }
       .summary-result {
-        border: 2px solid var(--gold); background: var(--gold-soft);
+        border: 2px solid var(--accent); background: var(--accent-soft);
         border-radius: 12px; padding: 14px 16px; margin-bottom: 16px; text-align: center;
       }
       .summary-result .sr-title { font-family: "Zilla Slab", serif; font-weight: 700; font-size: 1.3rem; margin: 0 0 4px; }
@@ -373,15 +377,15 @@
       .summary-sub { font-size: 1rem; margin: 18px 0 10px; }
       .btn-save-image {
         width: 100%; min-height: 50px; margin-top: 16px; border: none; border-radius: 12px;
-        background: var(--felt); color: #fff; font-size: 1rem; font-weight: 700;
+        background: var(--primary); color: #fff; font-size: 1rem; font-weight: 700;
         box-shadow: var(--shadow);
       }
-      .btn-save-image:active { background: var(--felt-dark); }
+      .btn-save-image:active { background: var(--primary-dark); }
 
       /* ---------- Summary image preview overlay ---------- */
       .img-overlay {
         position: fixed; inset: 0; z-index: 60;
-        background: rgba(9, 24, 13, 0.94);
+        background: rgba(10, 10, 12, 0.94);
         overflow-y: auto;
         display: flex;
         padding: calc(18px + env(safe-area-inset-top, 0px)) 16px calc(20px + env(safe-area-inset-bottom, 0px));
@@ -392,17 +396,17 @@
         border-radius: 10px; background: #fff;
         box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
       }
-      .img-overlay-hint { color: #eef5e9; font-size: 0.95rem; line-height: 1.5; margin: 16px 4px 14px; }
+      .img-overlay-hint { color: #f4f4f5; font-size: 0.95rem; line-height: 1.5; margin: 16px 4px 14px; }
       .img-overlay-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
       .btn-share-img {
         min-height: 50px; padding: 10px 30px; border: none; border-radius: 12px;
-        background: var(--felt); color: #fff; font-size: 1rem; font-weight: 700;
+        background: var(--primary); color: #fff; font-size: 1rem; font-weight: 700;
       }
-      .btn-share-img:active { background: var(--felt-dark); }
+      .btn-share-img:active { background: var(--primary-dark); }
       .img-overlay .btn-ghost { background: #fff; min-height: 50px; padding: 10px 22px; }
 
       /* ---------- Change par (mid-game) ---------- */
-      .par-edit { border-color: var(--gold); }
+      .par-edit { border-color: var(--accent); }
       .par-edit-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
 
       /* ---------- Layout shells (single column by default) ---------- */
@@ -411,19 +415,19 @@
 
       /* ---------- Mouse affordances (desktop) ---------- */
       @media (hover: hover) {
-        .btn-primary:hover { background: var(--felt-dark); }
-        .share-line button:hover { background: var(--felt-dark); }
-        .btn-ghost:hover { border-color: var(--felt); color: var(--felt); }
+        .btn-primary:hover { background: var(--primary-dark); }
+        .share-line button:hover { background: var(--primary-dark); }
+        .btn-ghost:hover { border-color: var(--primary); color: var(--primary); }
         .btn-ghost.danger-armed:hover { border-color: var(--danger-bar); color: var(--danger-ink); }
         .stepper button:hover:not(:disabled) { background: var(--panel-soft); }
-        .par-chips button:hover { border-color: var(--gold); }
+        .par-chips button:hover { border-color: var(--accent); }
         table.history td.cell:hover { background: var(--panel-soft); }
         .del-round:hover { color: var(--danger-ink); background: var(--danger-bg); }
         .btn-reenter:hover { filter: brightness(1.07); }
         .btn-declare:hover:not(:disabled) { filter: brightness(1.07); }
-        .btn-save-image:hover { background: var(--felt-dark); }
-        .btn-share-img:hover { background: var(--felt-dark); }
-        .view-toggle button:hover:not(.active) { color: var(--felt); }
+        .btn-save-image:hover { background: var(--primary-dark); }
+        .btn-share-img:hover { background: var(--primary-dark); }
+        .view-toggle button:hover:not(.active) { color: var(--primary); }
       }
 
       /* ---------- Short landscape screens (folded Duo / phones sideways) ---------- */
@@ -523,7 +527,7 @@
               <button type="button" data-par="1000">1000</button>
             </div>
           </div>
-          <p class="par-note">Crossing par puts a player out, but the game doesn't end there — it goes on while more than one player is still under par. Rows turn <b>amber</b> as a player closes in on par and <b>red</b> when they're nearly there or over it. Only when one player is left under par and everyone else has crossed will you be asked to end the game with that winner or keep playing with a bigger par.</p>
+          <p class="par-note">Crossing par puts a player out, but the game doesn't end there — it goes on while more than one player is still under par. Rows turn <b>pale red</b> as a player closes in on par and <b>deep red</b> when they're nearly there or over it. Only when one player is left under par and everyone else has crossed will you be asked to end the game with that winner or keep playing with a bigger par.</p>
         </div>
 
         <div class="card">
@@ -567,8 +571,8 @@
         <div class="game-top">
           <span class="chip">Round <b id="roundChip">1</b></span>
           <span class="chip">Dealer <b id="dealerChip">—</b></span>
-          <span class="chip gold">Par <b id="parChip">500</b></span>
-          <span class="chip gold">Pot <b id="potChip">$0</b></span>
+          <span class="chip accent">Par <b id="parChip">500</b></span>
+          <span class="chip accent">Pot <b id="potChip">$0</b></span>
           <span class="chip">Entry <b id="feeChip">$0</b></span>
           <button type="button" class="btn-ghost scorer-only" id="changeParBtn">Change par</button>
           <button type="button" class="btn-ghost scorer-only" id="addPlayerBtn">Add player</button>
@@ -697,7 +701,7 @@
             <div class="card history-wrap">
               <h2 class="section-title">Round by round</h2>
               <div id="gamerHistoryBody"></div>
-              <p class="entry-note gamer-note" style="margin:10px 0 0;"><span class="winner-swatch" aria-hidden="true"></span>Green score = that player won the round (scored 0).</p>
+              <p class="entry-note gamer-note" style="margin:10px 0 0;"><span class="winner-swatch" aria-hidden="true"></span>Highlighted score = that player won the round (scored 0).</p>
             </div>
             <div class="card">
               <div class="legend">
@@ -1930,8 +1934,8 @@
           var ctx = canvas.getContext("2d");
           ctx.scale(scale, scale);
 
-          var ink = "#1c2b1e", soft = "#4c5c4e", felt = "#17613a",
-              gold = "#a97b0f", goldSoft = "#f7ecd2", line = "#ccd6bd", panelSoft = "#f5f7ee";
+          var ink = "#16161a", soft = "#55555f", primary = "#17171c",
+              accent = "#b91c1c", accentSoft = "#fde8ea", line = "#cfcfd6", panelSoft = "#f4f4f6";
           var serif = '"Zilla Slab", Georgia, serif';
           var sans = '"Public Sans", Helvetica, Arial, sans-serif';
 
@@ -1939,7 +1943,7 @@
           ctx.fillRect(0, 0, W, H);
 
           // header band
-          ctx.fillStyle = felt;
+          ctx.fillStyle = primary;
           ctx.fillRect(0, 0, W, headerH);
           ctx.fillStyle = "#ffffff";
           ctx.font = "700 27px " + serif;
@@ -1956,10 +1960,10 @@
           if (res) {
             var names = res.winners.map(function (i) { return state.players[i]; });
             roundRectPath(ctx, pad, y, W - pad * 2, winnerH, 12);
-            ctx.fillStyle = goldSoft;
+            ctx.fillStyle = accentSoft;
             ctx.fill();
             ctx.lineWidth = 2;
-            ctx.strokeStyle = gold;
+            ctx.strokeStyle = accent;
             ctx.stroke();
             ctx.textAlign = "center";
             ctx.fillStyle = ink;
@@ -2072,7 +2076,7 @@
               ctx.stroke();
               y += histRowH;
             });
-            ctx.strokeStyle = felt;
+            ctx.strokeStyle = primary;
             ctx.lineWidth = 2;
             ctx.beginPath();
             ctx.moveTo(pad, y + 1);
@@ -2174,5 +2178,52 @@
         }
       })();
     </script>
-  </body>
+  
+<script>
+/* Rummy Scorekeeper -> Google Sheets live sync: one tab per game, updated every round. */
+(function(){
+  var BRIDGE="https://script.google.com/macros/s/AKfycbz7st4VcL37yrYPHz5DMLVSKZQKI9khZ-GNNWNGqOq1H2kqwl5USowcIA8jL6DoRGhIww/exec", TOKEN="3e0ab0e03ee38d2d19de929ea47a5c12", SAVE_KEY="rummy-scorekeeper-game-v1";
+  var timer=null, lastSent="";
+  function gameTab(d){
+    var id=localStorage.getItem("rummy-sheet-game");
+    var fp=d.players.join("|")+"|"+d.par;
+    var savedFp=localStorage.getItem("rummy-sheet-fp");
+    if(!id || (d.rounds.length===0 && savedFp!==fp)){
+      var now=new Date(), pad=function(n){return (n<10?"0":"")+n;};
+      id=now.getFullYear()+"-"+pad(now.getMonth()+1)+"-"+pad(now.getDate())+" "+pad(now.getHours())+":"+pad(now.getMinutes())+" "+d.players.join(", ");
+      localStorage.setItem("rummy-sheet-game",id);
+    }
+    localStorage.setItem("rummy-sheet-fp",fp);
+    return id.substring(0,90);
+  }
+  function rows(d){
+    var totals=d.players.map(function(){return 0;});
+    d.rounds.forEach(function(r){r.forEach(function(v,i){totals[i]+=v;});});
+    (d.offsets||[]).forEach(function(v,i){totals[i]+=v;});
+    var out=[["Rummy game",new Date().toISOString().slice(0,10),"Par",d.par,"Status",d.declared?"finished":"in progress"],
+             ["Round"].concat(d.players)];
+    d.rounds.forEach(function(r,i){out.push([i+1].concat(r.map(function(v,j){return (d.satOut&&d.satOut[i]&&d.satOut[i][j])?"sat out":v;})));});
+    out.push(["Total"].concat(totals));
+    out.push(["Re-entries"].concat(d.reentries||[]));
+    out.push(["Entry fee $",d.entryFee]);
+    return {rows:out,totals:totals};
+  }
+  function send(){
+    try{
+      var raw=localStorage.getItem(SAVE_KEY); if(!raw||raw===lastSent) return;
+      var d=JSON.parse(raw); if(!d.players||!d.players.length) return;
+      lastSent=raw;
+      var r=rows(d);
+      fetch(BRIDGE,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify({
+        token:TOKEN,tab:gameTab(d),rows:r.rows,players:d.players.join(", "),par:d.par,
+        rounds:d.rounds.length,status:d.declared?"finished":"in progress"})}).catch(function(){lastSent="";});
+    }catch(e){}
+  }
+  var orig=localStorage.setItem.bind(localStorage);
+  localStorage.setItem=function(k,v){orig(k,v); if(k===SAVE_KEY){clearTimeout(timer); timer=setTimeout(send,800);}};
+  var origRemove=localStorage.removeItem.bind(localStorage);
+  localStorage.removeItem=function(k){origRemove(k); if(k===SAVE_KEY){localStorage.removeItem("rummy-sheet-game"); localStorage.removeItem("rummy-sheet-fp"); lastSent="";}};
+})();
+</script>
+</body>
 </html>
