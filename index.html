@@ -511,7 +511,39 @@
       </div>
 
       <!-- ============ SETUP ============ -->
-      <section id="setupView">
+      
+<div id="pastGames" style="max-width:720px;margin:14px auto;padding:0 14px;font-family:inherit">
+  <button id="pastBtn" type="button" style="width:100%;padding:13px;border:2px solid #b3001b;background:#fff;color:#b3001b;border-radius:12px;font-weight:800;font-size:16px;cursor:pointer">📜 Past games</button>
+  <div id="pastList" hidden style="margin-top:10px;background:#fff;border:2px solid #111;border-radius:12px;padding:12px;color:#111"></div>
+</div>
+<script>
+(function(){
+  var BRIDGE="https://script.google.com/macros/s/AKfycbz7st4VcL37yrYPHz5DMLVSKZQKI9khZ-GNNWNGqOq1H2kqwl5USowcIA8jL6DoRGhIww/exec";
+  var btn=document.getElementById("pastBtn"), box=document.getElementById("pastList");
+  function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  function jsonp(url,cb){var n="cb"+Date.now()+Math.floor(Math.random()*1e6);window[n]=function(d){delete window[n];cb(d);};var s=document.createElement("script");s.src=url+(url.indexOf("?")<0?"?":"&")+"callback="+n;s.onerror=function(){box.innerHTML="Could not load past games.";};document.body.appendChild(s);}
+  btn.onclick=function(){
+    if(!box.hidden){box.hidden=true;return;}
+    box.hidden=false; box.innerHTML="Loading past games…";
+    jsonp(BRIDGE,function(d){
+      if(!d.ok||!d.games||!d.games.length){box.innerHTML="No past games yet.";return;}
+      box.innerHTML=d.games.slice().reverse().map(function(g){
+        return '<div style="border-bottom:1px solid #ddd;padding:10px 2px"><b>'+esc(g.tab)+'</b><br><span style="color:#444">'+esc(g.players)+' · Par '+esc(g.par)+' · '+esc(g.rounds)+' rounds · '+esc(g.status)+'</span><br><button type="button" data-tab="'+esc(g.tab)+'" style="margin-top:6px;padding:7px 14px;border:0;border-radius:8px;background:#b3001b;color:#fff;font-weight:700;cursor:pointer">View scores</button><div class="pastDetail"></div></div>';
+      }).join("");
+      box.querySelectorAll("[data-tab]").forEach(function(b){b.onclick=function(){
+        var det=b.parentElement.querySelector(".pastDetail"); det.innerHTML="Loading…";
+        jsonp(BRIDGE+"?tab="+encodeURIComponent(b.dataset.tab),function(dd){
+          if(!dd.ok){det.innerHTML="Could not load.";return;}
+          det.innerHTML='<div style="overflow-x:auto;margin-top:8px"><table style="border-collapse:collapse;width:100%;font-size:14px">'+dd.rows.map(function(r,i){
+            return "<tr>"+r.map(function(c){return "<td style='border:1px solid #ccc;padding:5px 8px;"+(i<2?"background:#111;color:#fff;font-weight:700":"")+"'>"+esc(c)+"</td>";}).join("")+"</tr>";
+          }).join("")+"</table></div>";
+        });
+      };});
+    });
+  };
+})();
+</script>
+<section id="setupView">
         <div class="setup-head">
           <h1>Set up your game</h1>
           <p>Add everyone at the table, pick the par score and the entry fee, and deal. The last player still under par — once everyone else has crossed it — wins the pot, so in rummy, you want to stay low.</p>
