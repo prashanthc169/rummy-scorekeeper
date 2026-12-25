@@ -501,7 +501,13 @@
         .wrap { max-width: 680px; }
       }
     </style>
-  </head>
+  <link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Rummy">
+<meta name="mobile-web-app-capable" content="yes">
+</head>
   <body>
     <main class="wrap">
 
@@ -512,6 +518,26 @@
 
       <!-- ============ SETUP ============ -->
       
+
+<div style="max-width:720px;margin:10px auto 0;padding:0 14px">
+  <button id="installBtn" type="button" style="width:100%;padding:13px;border:0;background:#111;color:#fff;border-radius:12px;font-weight:800;font-size:16px;cursor:pointer">📱 Add to Home Screen</button>
+  <div id="installHelp" hidden style="margin-top:8px;background:#fff;border:2px solid #b3001b;border-radius:12px;padding:12px;color:#111;line-height:1.5">
+    On iPhone: open this page in <b>Safari</b>, tap <b>Share</b> (⬆️), then <b>Add to Home Screen</b>.<br>
+    In other browsers: menu ⋮ → <b>Install app / Add to Home screen</b>.
+  </div>
+</div>
+<script>
+(function(){
+  if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}
+  var deferred=null, btn=document.getElementById("installBtn"), help=document.getElementById("installHelp");
+  if(window.matchMedia("(display-mode: standalone)").matches||navigator.standalone){btn.hidden=true;return;}
+  window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e;});
+  btn.onclick=function(){
+    if(deferred){deferred.prompt();deferred.userChoice.then(function(){deferred=null;});}
+    else{help.hidden=!help.hidden;}
+  };
+})();
+</script>
 <div id="pastGames" style="max-width:720px;margin:14px auto;padding:0 14px;font-family:inherit">
   <button id="pastBtn" type="button" style="width:100%;padding:13px;border:2px solid #b3001b;background:#fff;color:#b3001b;border-radius:12px;font-weight:800;font-size:16px;cursor:pointer">📜 Past games</button>
   <div id="pastList" hidden style="margin-top:10px;background:#fff;border:2px solid #111;border-radius:12px;padding:12px;color:#111"></div>
@@ -2275,5 +2301,5 @@
   localStorage.removeItem=function(k){origRemove(k); if(k===SAVE_KEY){localStorage.removeItem("rummy-sheet-game"); localStorage.removeItem("rummy-sheet-fp"); lastSent="";}};
 })();
 </script>
-<div id="appVersion" style="text-align:center;padding:18px 10px 28px;color:#b3001b;font-weight:700;font-size:13px">Rummy Scorekeeper · Version 1.6</div></body>
+<div id="appVersion" style="text-align:center;padding:18px 10px 28px;color:#b3001b;font-weight:700;font-size:13px">Rummy Scorekeeper · Version 1.7</div></body>
 </html>
