@@ -581,7 +581,7 @@
             var t=total?total[j]:"", win=winner&&name===winner;
             return "<div style='flex:1;min-width:92px;background:"+(win?"#b3001b":"#fff")+";color:"+(win?"#fff":"#111")+";border:2px solid "+(win?"#b3001b":"#111")+";border-radius:12px;padding:10px;text-align:center'><div style='font-weight:800'>"+(win?"🏆 ":"")+esc(name)+"</div><div style='font-size:26px;font-weight:900'>"+esc(t)+"</div><div style='font-size:14px;font-weight:800;color:"+(win?"#fff":"#b3001b")+"'>↩ "+(reentry?esc(reentry[j]):0)+" re-entries</div></div>";
           }).join("");
-          det.innerHTML='<button type="button" class="openPastGame" style="margin-top:8px;margin-right:8px;padding:9px 16px;border:0;border-radius:8px;background:#b3001b;color:#fff;font-weight:800;cursor:pointer">▶ Open in scoring view</button><button type="button" class="sharePastImg" style="margin-top:8px;padding:9px 16px;border:0;border-radius:8px;background:#111;color:#fff;font-weight:800;cursor:pointer">📸 Share score image</button>'
+          det.innerHTML='<button type="button" class="openPastGame" style="margin-top:8px;margin-right:8px;padding:9px 16px;border:0;border-radius:8px;background:#b3001b;color:#fff;font-weight:800;cursor:pointer">▶ Open full game view</button><button type="button" class="sharePastImg" style="margin-top:8px;padding:9px 16px;border:0;border-radius:8px;background:#111;color:#fff;font-weight:800;cursor:pointer">📸 Share score image</button>'
             +"<div style='margin-top:10px;background:#fff;border:2px solid #b3001b;border-radius:14px;padding:12px'>"
             +"<div style='font-size:18px;font-weight:900;color:#111'>"+esc((meta[0]||"Rummy game")+" "+(meta[1]||""))+"</div>"
             +"<div style='color:#444;margin:4px 0 10px'>Par "+esc(par)+" · "+rounds.length+" rounds"+(winner?" · 🏆 "+esc(winner)+" wins":"")+"</div>"
@@ -593,17 +593,17 @@
             +(reentry?"<tr><td style='border:1px solid #ddd;padding:6px;font-weight:900;background:#b3001b;color:#fff;text-align:center'>Re-entries</td>"+reentry.slice(0,players.length).map(function(t){return "<td style='border:1px solid #ddd;padding:6px;font-weight:900;color:#b3001b;text-align:center'>"+esc(t)+"</td>";}).join("")+"</tr>":"")
             +"</table></div><div style='color:#666;font-size:12px;margin-top:6px'>Red number under each score = running total</div></div>";
           det.querySelector(".openPastGame").onclick=function(){
-            if(!confirm("Open this past game in scoring view? It replaces the game currently on this phone. Scoring will be enabled and updates save back to this game's tab.")) return;
+            if(!confirm("Open this past game in scoring view? It replaces the game currently on this phone. Scoring stays disabled (read-only Gamer view).")) return;
             var sums=players.map(function(){return 0;});
             var roundsNum=rounds.map(function(r){return players.map(function(_,j){var v=typeof r[j+1]==="number"?r[j+1]:0;sums[j]+=v;return v;});});
             var offsets=players.map(function(_,j){return (total&&typeof total[j]==="number")?total[j]-sums[j]:0;});
             var fee=0; rows.forEach(function(r){if(String(r[0]).indexOf("Entry fee")===0&&typeof r[1]==="number")fee=r[1];});
-            localStorage.setItem("rummy-sheet-game",b.dataset.tab);
+            localStorage.setItem("rummy-past-readonly","1");localStorage.setItem("rummy-sheet-game",b.dataset.tab);
             localStorage.setItem("rummy-sheet-fp",players.join("|")+"|"+(parseInt(par)||500));
             localStorage.setItem("rummy-scorekeeper-game-v1",JSON.stringify({v:1,players:players,par:parseInt(par)||500,entryFee:fee,rounds:roundsNum,
               satOut:rounds.map(function(r){return players.map(function(_,j){return String(r[j+1])==="sat out";});}),
               reentries:players.map(function(_,j){return reentry&&typeof reentry[j]==="number"?reentry[j]:0;}),
-              offsets:offsets,reentryLog:[],parChanges:[],joinedAt:players.map(function(){return 0;}),joinLog:[],bannerDismissedAt:null,declared:false,viewMode:"scorer"}));
+              offsets:offsets,reentryLog:[],parChanges:[],joinedAt:players.map(function(){return 0;}),joinLog:[],bannerDismissedAt:null,declared:false,viewMode:"gamer"}));
             location.reload();
           };
         });
@@ -2344,5 +2344,15 @@
   localStorage.removeItem=function(k){origRemove(k); if(k===SAVE_KEY){localStorage.removeItem("rummy-sheet-game"); localStorage.removeItem("rummy-sheet-fp"); lastSent="";}};
 })();
 </script>
-<div id="appVersion" style="text-align:center;padding:18px 10px 28px;color:#b3001b;font-weight:700;font-size:13px">Rummy Scorekeeper · Version 2.1</div></body>
+<div id="appVersion" style="text-align:center;padding:18px 10px 28px;color:#b3001b;font-weight:700;font-size:13px">Rummy Scorekeeper · Version 2.2</div>
+<script>
+(function(){
+  try{var d=JSON.parse(localStorage.getItem("rummy-scorekeeper-game-v1")||"null"); if(!d||d.viewMode!=="gamer") localStorage.removeItem("rummy-past-readonly");}catch(e){}
+  if(localStorage.getItem("rummy-past-readonly")==="1"){
+    var b=document.getElementById("scorerViewBtn");
+    if(b){b.disabled=true;b.textContent="Scoring disabled";b.style.opacity=".45";}
+  }
+})();
+</script>
+</body>
 </html>
