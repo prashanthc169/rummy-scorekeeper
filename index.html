@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#7f1d1d" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#2a0505" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="data:," />
     <title>Rummy Scorekeeper</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -13,69 +13,69 @@
     <link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <style>
       :root {
-        --bg: #a31621;
-        --bg-deep: #450a0a;
+        --bg: #ffffff;
+        --bg-deep: #ffffff;
         --panel: #ffffff;
-        --panel-soft: #fff1f2;
-        --ink: #1a0b0b;
-        --ink-soft: #6b2d2d;
-        --line: #e0a3a3;
-        --primary: #c1121f;
-        --primary-dark: #780000;
-        --accent: #b91c1c;
-        --accent-soft: #fecaca;
+        --panel-soft: #ffffff;
+        --ink: #0a0a0a;
+        --ink-soft: #5e0006;
+        --line: #a8000d;
+        --primary: #b8000d;
+        --primary-dark: #4d0005;
+        --accent: #8f0009;
+        --accent-soft: #ffffff;
         --on-accent: #ffffff;
-        --safe-bg: #fecaca;
-        --safe-ink: #1a0b0b;
-        --warn-bg: #fecdd3;
-        --warn-ink: #881337;
-        --warn-bar: #e11d48;
+        --safe-bg: #ffffff;
+        --safe-ink: #0a0a0a;
+        --warn-bg: #ffffff;
+        --warn-ink: #8f0009;
+        --warn-bar: #c8000f;
         --on-warn: #ffffff;
-        --danger-bg: #fca5a5;
-        --danger-ink: #7f1d1d;
-        --danger-bar: #991b1b;
-        --lead-bg: #120505;
+        --danger-bg: #7d0008;
+        --danger-ink: #7d0008;
+        --danger-bar: #c8000f;
+        --lead-bg: #0a0a0a;
         --lead-ink: #ffffff;
-        --shadow: 0 6px 22px rgba(20, 0, 0, 0.38);
+        --shadow: 0 8px 26px rgba(77, 0, 5, 0.18);
         --radius: 14px;
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          --bg: #5f0f14;
-          --bg-deep: #1c0202;
-          --panel: #171010;
-          --panel-soft: #2b1517;
-          --ink: #fff5f5;
-          --ink-soft: #f0b8b8;
-          --line: #7a2a2e;
-          --primary: #dc2626;
-          --primary-dark: #991b1b;
-          --accent: #f87171;
-          --accent-soft: #571116;
+          --bg: #ffffff;
+          --bg-deep: #ffffff;
+          --panel: #ffffff;
+          --panel-soft: #ffffff;
+          --ink: #0a0a0a;
+          --ink-soft: #5e0006;
+          --line: #a8000d;
+          --primary: #b8000d;
+          --primary-dark: #4d0005;
+          --accent: #8f0009;
+          --accent-soft: #ffffff;
           --on-accent: #ffffff;
-          --safe-bg: #2b1517;
-          --safe-ink: #fff5f5;
-          --warn-bg: #571116;
-          --warn-ink: #fecdd3;
-          --warn-bar: #fb7185;
-          --on-warn: #450a12;
-          --danger-bg: #6b1212;
-          --danger-ink: #fecaca;
-          --danger-bar: #ef4444;
-          --lead-bg: #dc2626;
+          --safe-bg: #ffffff;
+          --safe-ink: #0a0a0a;
+          --warn-bg: #ffffff;
+          --warn-ink: #8f0009;
+          --warn-bar: #c8000f;
+          --on-warn: #ffffff;
+          --danger-bg: #7d0008;
+          --danger-ink: #7d0008;
+          --danger-bar: #c8000f;
+          --lead-bg: #0a0a0a;
           --lead-ink: #ffffff;
-          --shadow: 0 6px 22px rgba(0, 0, 0, 0.55);
+          --shadow: 0 8px 26px rgba(77, 0, 5, 0.22);
         }
       }
       @media (prefers-color-scheme: dark) {
-        body { background: radial-gradient(120% 70% at 50% 0%, #8f1620 0%, var(--bg) 42%, var(--bg-deep) 100%); }
+        body { background: #ffffff; }
       }
       * { box-sizing: border-box; }
       html { -webkit-text-size-adjust: 100%; }
       body {
         margin: 0;
         font-family: "Public Sans", system-ui, -apple-system, sans-serif;
-        background: radial-gradient(120% 70% at 50% 0%, #c81e2b 0%, var(--bg) 38%, var(--bg-deep) 100%);
+        background: #ffffff;
         background-attachment: fixed;
         color: var(--ink);
         min-height: 100vh;
@@ -95,12 +95,12 @@
       /* ---------- Share line ---------- */
       .share-line {
         display: flex; align-items: center; gap: 10px;
-        background: #120505; border: 1.5px solid #000;
+        background: #0a0a0a; border: 1.5px solid #000;
         border-radius: 18px; padding: 8px 6px 8px 16px; color: #fff;
         box-shadow: var(--shadow); margin-bottom: 16px;
         font-size: 0.9rem;
       }
-      .share-line .share-text { flex: 1; min-width: 0; color: #fecaca; line-height: 1.45; overflow-wrap: anywhere; }
+      .share-line .share-text { flex: 1; min-width: 0; color: #ffffff; line-height: 1.45; overflow-wrap: anywhere; }
       .share-line .share-text b { color: #ffffff; font-weight: 700; }
       .share-line button {
         min-height: 44px; padding: 8px 18px; border: none; border-radius: 999px;
@@ -110,17 +110,17 @@
       .share-line button:active { background: var(--primary-dark); }
 
       /* ---------- Setup ---------- */
-      .setup-head { margin: 8px 0 18px; color: #ffffff; }
+      .setup-head { margin: 8px 0 18px; color: var(--ink); }
       .setup-head::before {
         content: "\2665  \2660  \2666  \2663"; display: block;
-        font-size: 1.05rem; letter-spacing: 0.35em; margin-bottom: 8px; color: #fecaca;
+        font-size: 1.05rem; letter-spacing: 0.35em; margin-bottom: 8px; color: var(--primary);
       }
-      .setup-head h1 { font-size: 2.15rem; line-height: 1.1; text-shadow: 0 2px 10px rgba(0,0,0,0.35); }
-      .setup-head p { margin: 8px 0 0; color: #ffe4e6; font-size: 1rem; line-height: 1.45; }
+      .setup-head h1 { font-size: 2.15rem; line-height: 1.1; color: #0a0a0a; }
+      .setup-head p { margin: 8px 0 0; color: var(--ink-soft); font-size: 1rem; line-height: 1.45; }
       .card {
         background: var(--panel);
-        border: 1.5px solid var(--line);
-        border-top: 6px solid var(--primary);
+        border: 2px solid var(--primary);
+        border-top: 8px solid var(--primary);
         border-radius: var(--radius);
         box-shadow: var(--shadow);
         padding: 18px;
@@ -133,7 +133,7 @@
       .stepper { display: flex; align-items: center; gap: 14px; }
       .stepper button {
         width: 48px; height: 48px; border-radius: 50%;
-        border: 2px solid #120505; background: #120505;
+        border: 2px solid #0a0a0a; background: #0a0a0a;
         color: #ffffff; font-size: 1.5rem; font-weight: 700; line-height: 1;
         display: flex; align-items: center; justify-content: center;
       }
@@ -165,7 +165,7 @@
 
       .btn-primary {
         width: 100%; min-height: 56px; border: 1.5px solid var(--primary-dark); border-radius: 12px;
-        background: linear-gradient(180deg, #e02424 0%, var(--primary) 55%, var(--primary-dark) 130%); color: #fff;
+        background: linear-gradient(180deg, #e30613 0%, var(--primary) 55%, var(--primary-dark) 130%); color: #fff;
         font-size: 1.12rem; font-weight: 700; letter-spacing: 0.01em;
         box-shadow: 0 8px 22px rgba(60, 0, 0, 0.45);
       }
@@ -188,7 +188,7 @@
       }
       .chip {
         display: inline-flex; align-items: center; gap: 6px;
-        background: var(--panel); border: 1.5px solid var(--line);
+        background: var(--panel); border: 2px solid var(--primary);
         border-radius: 999px; padding: 7px 13px;
         font-size: 0.88rem; font-weight: 600; box-shadow: var(--shadow);
       }
@@ -200,20 +200,20 @@
         border: 1.5px solid var(--line); background: var(--panel);
         color: var(--ink); font-weight: 700; font-size: 0.9rem;
       }
-      .btn-ghost.danger-armed { border-color: var(--danger-bar); color: var(--danger-ink); background: var(--danger-bg); }
+      .btn-ghost.danger-armed { border-color: var(--primary-dark); color: #ffffff; background: var(--danger-bg); }
 
       .banner {
         border-radius: var(--radius); padding: 18px; margin-bottom: 16px;
-        background: linear-gradient(180deg, #b91c1c 0%, #7f1d1d 100%);
-        border: 2px solid #fecaca; color: #ffffff;
+        background: linear-gradient(180deg, #c8000f 0%, #5e0006 100%);
+        border: 2px solid #ffffff; color: #ffffff;
         text-align: center; box-shadow: var(--shadow);
       }
       .banner .trophy { font-size: 2rem; line-height: 1; }
       .banner h2 { font-size: 1.5rem; margin: 6px 0 4px; }
-      .banner p { margin: 0 0 14px; color: #ffe4e6; font-size: 0.95rem; }
+      .banner p { margin: 0 0 14px; color: #ffffff; font-size: 0.95rem; }
       .banner .row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
       .banner button { min-height: 46px; padding: 10px 20px; border-radius: 10px; font-weight: 700; font-size: 0.95rem; }
-      .banner .again { background: #120505; color: #fff; border: 1.5px solid #000; }
+      .banner .again { background: #0a0a0a; color: #fff; border: 1.5px solid #000; }
       .banner .keep { background: transparent; border: 1.5px solid #ffffff; color: #ffffff; }
       .ls-extend { margin-top: 14px; text-align: left; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
       .ls-extend label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--ink-soft); margin-bottom: 4px; }
@@ -222,13 +222,18 @@
 
       .standings { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
       .player-row {
-        background: var(--panel); border: 1.5px solid var(--line);
+        background: var(--panel); border: 2px solid var(--primary);
         border-radius: var(--radius); box-shadow: var(--shadow);
         padding: 13px 15px;
       }
-      .player-row.zone-warn { border-color: var(--warn-bar); background: var(--warn-bg); }
-      .player-row.zone-danger { border-color: var(--danger-bar); background: var(--danger-bg); }
-      .player-row.zone-out { border-color: var(--danger-bar); background: var(--danger-bg); opacity: 0.92; }
+      .player-row.zone-warn { border: 2.5px solid var(--warn-bar); background: var(--warn-bg); }
+      .player-row.zone-danger { border: 2.5px solid var(--primary-dark); background: var(--danger-bg); color: #ffffff; }
+      .player-row.zone-out { border: 2.5px solid var(--danger-bar); background: #0a0a0a; color: #ffffff; }
+      .player-row.zone-danger .ptotal, .player-row.zone-out .ptotal { color: #ffffff; }
+      .player-row.zone-danger .ptotal small, .player-row.zone-out .ptotal small { color: #ffffff; }
+      .player-row.zone-danger .rank, .player-row.zone-out .rank { background: #ffffff; border-color: #ffffff; color: #0a0a0a; }
+      .player-row.zone-danger .badge.danger, .player-row.zone-out .badge.out { background: #ffffff; color: #7d0008; }
+      .player-row.zone-danger .badge.dealer, .player-row.zone-out .badge.dealer { background: #ffffff; color: #7d0008; border-color: #ffffff; }
       .player-row .top { display: flex; align-items: baseline; gap: 10px; }
       .rank {
         font-family: "Zilla Slab", serif; font-weight: 700; font-size: 1.05rem;
@@ -253,13 +258,11 @@
       .badge.danger { background: var(--danger-ink); color: var(--panel); }
       .badge.out { background: var(--danger-ink); color: var(--panel); }
       .bar-track { height: 9px; border-radius: 999px; background: var(--panel-soft); border: 1px solid var(--line); margin-top: 10px; overflow: hidden; }
-      .player-row.zone-warn .bar-track, .player-row.zone-danger .bar-track, .player-row.zone-out .bar-track { background: rgba(255,255,255,0.45); }
-      @media (prefers-color-scheme: dark) {
-        .player-row.zone-warn .bar-track, .player-row.zone-danger .bar-track, .player-row.zone-out .bar-track { background: rgba(0,0,0,0.3); }
-      }
-      .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #120505, var(--primary)); transition: width 0.35s ease; }
+      .player-row.zone-warn .bar-track { background: #ffffff; }
+      .player-row.zone-danger .bar-track, .player-row.zone-out .bar-track { background: rgba(255,255,255,0.35); border-color: rgba(255,255,255,0.6); }
+      .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #0a0a0a, #c8000f); transition: width 0.35s ease; }
       .bar-fill.warn { background: var(--warn-bar); }
-      .bar-fill.danger, .bar-fill.out { background: var(--danger-bar); }
+      .bar-fill.danger, .bar-fill.out { background: #ffffff; }
       .sub-line { display: flex; justify-content: space-between; gap: 8px; margin-top: 7px; font-size: 0.82rem; color: var(--ink-soft); }
       .player-row.zone-warn .sub-line, .player-row.zone-danger .sub-line, .player-row.zone-out .sub-line { color: inherit; opacity: 0.85; }
 
@@ -274,14 +277,14 @@
         font-family: "Zilla Slab", serif;
       }
       .entry-field input:focus { outline: 2px solid var(--primary); outline-offset: 1px; border-color: var(--primary); }
-      .entry-field input.invalid { border-color: var(--danger-bar); background: var(--danger-bg); }
+      .entry-field input.invalid { border-color: var(--danger-bar); background: #ffffff; color: var(--danger-ink); }
       .entry-field.is-out label { color: var(--danger-ink); }
       .entry-field.is-out input {
         border-style: dashed; border-color: var(--danger-bar);
-        background: var(--danger-bg); color: var(--danger-ink);
-        cursor: not-allowed; opacity: 0.75;
+        background: var(--danger-bg); color: #ffffff;
+        cursor: not-allowed; opacity: 1;
       }
-      .entry-field.is-out input::placeholder { color: var(--danger-ink); opacity: 1; }
+      .entry-field.is-out input::placeholder { color: #ffffff; opacity: 1; }
       .entry-note { font-size: 0.85rem; color: var(--ink-soft); margin: 0 0 12px; }
 
       .history-wrap { overflow: hidden; }
@@ -321,14 +324,14 @@
       /* ---------- Scorer / Gamer view toggle ---------- */
       .view-toggle {
         display: flex; gap: 4px; padding: 4px;
-        background: #120505; border: 1.5px solid #000;
+        background: #0a0a0a; border: 1.5px solid #000;
         border-radius: 999px; box-shadow: var(--shadow);
         margin-bottom: 14px;
       }
       .view-toggle button {
         flex: 1; min-height: 46px; padding: 8px 12px;
         border: none; border-radius: 999px; background: transparent;
-        color: #fecaca; font-weight: 700; font-size: 1rem;
+        color: #ffffff; font-weight: 700; font-size: 1rem;
       }
       .view-toggle button.active { background: var(--primary); color: #fff; }
       /* Gamer view is read-only: every scoring control disappears */
@@ -378,20 +381,20 @@
       }
       .btn-declare:active { filter: brightness(0.92); }
       .btn-declare:disabled { opacity: 0.45; cursor: default; box-shadow: none; }
-      .btn-declare.armed { background: var(--danger-bar); color: var(--panel); }
+      .btn-declare.armed { background: #0a0a0a; color: #ffffff; }
       .money-meta { font-size: 0.9rem; color: var(--ink-soft); margin: 0 0 10px; }
       .money-meta b { color: var(--ink); font-family: "Zilla Slab", serif; }
       .summary-result {
         border: 2px solid var(--primary-dark); color: #ffffff;
-        background: linear-gradient(180deg, #b91c1c 0%, #7f1d1d 100%);
+        background: linear-gradient(180deg, #c8000f 0%, #5e0006 100%);
         border-radius: 12px; padding: 14px 16px; margin-bottom: 16px; text-align: center;
       }
       .summary-result .sr-title { font-family: "Zilla Slab", serif; font-weight: 700; font-size: 1.3rem; margin: 0 0 4px; }
-      .summary-result .sr-sub { margin: 0; font-size: 0.92rem; color: #ffe4e6; line-height: 1.5; }
+      .summary-result .sr-sub { margin: 0; font-size: 0.92rem; color: #ffffff; line-height: 1.5; }
       .summary-sub { font-size: 1rem; margin: 18px 0 10px; }
       .btn-save-image {
         width: 100%; min-height: 50px; margin-top: 16px; border: none; border-radius: 12px;
-        background: linear-gradient(180deg, #e02424 0%, var(--primary) 55%, var(--primary-dark) 130%);
+        background: linear-gradient(180deg, #e30613 0%, var(--primary) 55%, var(--primary-dark) 130%);
         border: 1.5px solid var(--primary-dark); color: #fff; font-size: 1rem; font-weight: 700;
         box-shadow: var(--shadow);
       }
@@ -433,11 +436,11 @@
         .btn-primary:hover { filter: brightness(1.08); }
         .share-line button:hover { background: var(--primary-dark); }
         .btn-ghost:hover { border-color: var(--primary); color: var(--primary); }
-        .btn-ghost.danger-armed:hover { border-color: var(--danger-bar); color: var(--danger-ink); }
+        .btn-ghost.danger-armed:hover { border-color: var(--primary-dark); color: #ffffff; }
         .stepper button:hover:not(:disabled) { background: var(--primary); border-color: var(--primary-dark); }
         .par-chips button:hover { border-color: var(--accent); }
         table.history td.cell:hover { background: var(--panel-soft); }
-        .del-round:hover { color: var(--danger-ink); background: var(--danger-bg); }
+        .del-round:hover { color: #ffffff; background: var(--danger-bg); }
         .btn-reenter:hover { filter: brightness(1.07); }
         .btn-declare:hover:not(:disabled) { filter: brightness(1.07); }
         .btn-save-image:hover { filter: brightness(1.08); }
@@ -542,7 +545,7 @@
               <button type="button" data-par="1000">1000</button>
             </div>
           </div>
-          <p class="par-note">Crossing par puts a player out, but the game doesn't end there — it goes on while more than one player is still under par. Rows turn <b>pale red</b> as a player closes in on par and <b>deep red</b> when they're nearly there or over it. Only when one player is left under par and everyone else has crossed will you be asked to end the game with that winner or keep playing with a bigger par.</p>
+          <p class="par-note">Crossing par puts a player out, but the game doesn't end there — it goes on while more than one player is still under par. Rows get a <b>red frame</b> as a player closes in on par, turn <b>deep red</b> when they're nearly there, and go <b>black</b> once they're over it. Only when one player is left under par and everyone else has crossed will you be asked to end the game with that winner or keep playing with a bigger par.</p>
         </div>
 
         <div class="card">
@@ -1949,8 +1952,8 @@
           var ctx = canvas.getContext("2d");
           ctx.scale(scale, scale);
 
-          var ink = "#1a0b0b", soft = "#6b2d2d", primary = "#991b1b",
-              accent = "#b91c1c", accentSoft = "#fecaca", line = "#e0a3a3", panelSoft = "#fff1f2";
+          var ink = "#0a0a0a", soft = "#5e0006", primary = "#7d0008",
+              accent = "#b8000d", accentSoft = "#ffffff", line = "#a8000d", panelSoft = "#ffffff";
           var serif = '"Zilla Slab", Georgia, serif';
           var sans = '"Public Sans", Helvetica, Arial, sans-serif';
 
