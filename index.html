@@ -589,7 +589,7 @@
             +"<div style='overflow-x:auto'><table style='border-collapse:collapse;width:100%;font-size:14px'><tr><th style='border:1px solid #ddd;padding:6px;background:#b3001b;color:#fff'>Round</th>"
             +players.map(function(n){return "<th style='border:1px solid #ddd;padding:6px;background:#b3001b;color:#fff'>"+esc(n)+"</th>";}).join("")+"</tr>"
             +roundRows
-            +(total?"<tr><td style='border:1px solid #ddd;padding:6px;font-weight:900;background:#111;color:#fff;text-align:center'>Total</td>"+total.map(function(t){return "<td style='border:1px solid #ddd;padding:6px;font-weight:900;text-align:center'>"+esc(t)+"</td>";}).join("")+"</tr>":"")
+            +(total?"<tr><td style='border:1px solid #ddd;padding:6px;font-weight:900;background:#111;color:#fff;text-align:center'>Total</td>"+total.slice(0,players.length).map(function(t){return "<td style='border:1px solid #ddd;padding:6px;font-weight:900;text-align:center'>"+esc(t)+"</td>";}).join("")+"</tr>":"")
             +"</table></div><div style='color:#666;font-size:12px;margin-top:6px'>Red number under each score = running total</div></div>";
         });
       };});
@@ -2329,5 +2329,5 @@
   localStorage.removeItem=function(k){origRemove(k); if(k===SAVE_KEY){localStorage.removeItem("rummy-sheet-game"); localStorage.removeItem("rummy-sheet-fp"); lastSent="";}};
 })();
 </script>
-<div id="appVersion" style="text-align:center;padding:18px 10px 28px;color:#b3001b;font-weight:700;font-size:13px">Rummy Scorekeeper · Version 1.9</div></body>
+<div id="appVersion" style="text-align:center;padding:18px 10px 28px;color:#b3001b;font-weight:700;font-size:13px">Rummy Scorekeeper · Version 2.0</div></body>
 </html>
