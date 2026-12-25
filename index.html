@@ -1,0 +1,2178 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#e9efe0" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d2013" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="data:," />
+    <title>Rummy Scorekeeper</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #e9efe0;
+        --bg-deep: #dce6cd;
+        --panel: #ffffff;
+        --panel-soft: #f5f7ee;
+        --ink: #1c2b1e;
+        --ink-soft: #4c5c4e;
+        --line: #ccd6bd;
+        --felt: #17613a;
+        --felt-dark: #0f4a2b;
+        --gold: #a97b0f;
+        --gold-soft: #f7ecd2;
+        --safe-bg: #e3f2e4;
+        --safe-ink: #1d6b35;
+        --warn-bg: #fdf0d3;
+        --warn-ink: #92600a;
+        --warn-bar: #d99a16;
+        --danger-bg: #fbe0dc;
+        --danger-ink: #a52a1c;
+        --danger-bar: #d84a35;
+        --lead-bg: #17613a;
+        --lead-ink: #ffffff;
+        --shadow: 0 2px 10px rgba(23, 48, 28, 0.10);
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d2013;
+          --bg-deep: #0a1a0f;
+          --panel: #17301f;
+          --panel-soft: #1d3a27;
+          --ink: #edf4e8;
+          --ink-soft: #a9bda6;
+          --line: #2c4a34;
+          --felt: #2e8b57;
+          --felt-dark: #1f6b41;
+          --gold: #e0b84f;
+          --gold-soft: #3a3115;
+          --safe-bg: #1d4028;
+          --safe-ink: #8fd79b;
+          --warn-bg: #4a3a12;
+          --warn-ink: #f2cd72;
+          --warn-bar: #e0aa2e;
+          --danger-bg: #4d211b;
+          --danger-ink: #f49a8a;
+          --danger-bar: #e2604c;
+          --lead-bg: #2e8b57;
+          --lead-ink: #ffffff;
+          --shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        font-family: "Public Sans", system-ui, -apple-system, sans-serif;
+        background: linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
+        background-attachment: fixed;
+        color: var(--ink);
+        min-height: 100vh;
+        min-height: 100dvh;
+        overflow-x: hidden;
+      }
+      .wrap {
+        max-width: 680px; margin: 0 auto; width: 100%;
+        padding: calc(20px + env(safe-area-inset-top, 0px)) calc(16px + env(safe-area-inset-right, 0px)) calc(48px + env(safe-area-inset-bottom, 0px)) calc(16px + env(safe-area-inset-left, 0px));
+      }
+      h1, h2, h3 { font-family: "Zilla Slab", Georgia, serif; margin: 0; }
+      button, input, select { font: inherit; }
+      button { cursor: pointer; }
+      button, input { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+      :focus-visible { outline: 2px solid var(--felt); outline-offset: 2px; }
+
+      /* ---------- Share line ---------- */
+      .share-line {
+        display: flex; align-items: center; gap: 10px;
+        background: var(--panel); border: 1px solid var(--line);
+        border-radius: 18px; padding: 8px 6px 8px 16px;
+        box-shadow: var(--shadow); margin-bottom: 16px;
+        font-size: 0.9rem;
+      }
+      .share-line .share-text { flex: 1; min-width: 0; color: var(--ink-soft); line-height: 1.45; overflow-wrap: anywhere; }
+      .share-line .share-text b { color: var(--felt); font-weight: 700; }
+      .share-line button {
+        min-height: 44px; padding: 8px 18px; border: none; border-radius: 999px;
+        background: var(--felt); color: #fff; font-weight: 700; font-size: 0.9rem;
+        white-space: nowrap;
+      }
+      .share-line button:active { background: var(--felt-dark); }
+
+      /* ---------- Setup ---------- */
+      .setup-head { margin: 8px 0 18px; }
+      .setup-head h1 { font-size: 2rem; line-height: 1.1; }
+      .setup-head p { margin: 8px 0 0; color: var(--ink-soft); font-size: 1rem; line-height: 1.45; }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 18px;
+        margin-bottom: 16px;
+      }
+      .card h2 { font-size: 1.15rem; margin-bottom: 12px; }
+      .card h2 .hint { font-family: "Public Sans", sans-serif; font-size: 0.82rem; font-weight: 500; color: var(--ink-soft); margin-left: 6px; }
+
+      .stepper { display: flex; align-items: center; gap: 14px; }
+      .stepper button {
+        width: 48px; height: 48px; border-radius: 50%;
+        border: 2px solid var(--felt); background: var(--panel);
+        color: var(--felt); font-size: 1.5rem; font-weight: 700; line-height: 1;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .stepper button:disabled { opacity: 0.35; cursor: default; }
+      .stepper .count { font-family: "Zilla Slab", serif; font-size: 2rem; font-weight: 700; min-width: 2ch; text-align: center; }
+      .stepper .count-label { color: var(--ink-soft); font-size: 0.9rem; }
+
+      .name-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      @media (max-width: 480px) { .name-grid { grid-template-columns: 1fr; } }
+      .name-field label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--ink-soft); margin-bottom: 4px; }
+      .name-field input, .par-input {
+        width: 100%; min-height: 46px; padding: 10px 12px;
+        border: 1.5px solid var(--line); border-radius: 10px;
+        background: var(--panel-soft); color: var(--ink); font-size: 1rem;
+      }
+      .name-field input:focus, .par-input:focus { outline: 2px solid var(--felt); outline-offset: 1px; border-color: var(--felt); }
+
+      .par-row { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; }
+      .par-row .par-field { flex: 1 1 140px; }
+      .par-field label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--ink-soft); margin-bottom: 4px; }
+      .par-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+      .par-chips button {
+        min-height: 44px; padding: 8px 14px; border-radius: 999px;
+        border: 1.5px solid var(--line); background: var(--panel-soft);
+        color: var(--ink); font-weight: 600; font-size: 0.92rem;
+      }
+      .par-chips button.active { border-color: var(--gold); background: var(--gold-soft); color: var(--gold); }
+      .par-note { margin: 10px 0 0; font-size: 0.88rem; color: var(--ink-soft); line-height: 1.45; }
+
+      .btn-primary {
+        width: 100%; min-height: 54px; border: none; border-radius: 12px;
+        background: var(--felt); color: #fff;
+        font-size: 1.08rem; font-weight: 700; letter-spacing: 0.01em;
+        box-shadow: var(--shadow);
+      }
+      .btn-primary:active { background: var(--felt-dark); }
+      .btn-primary:disabled { opacity: 0.45; cursor: default; box-shadow: none; }
+      .entry-field input:disabled { opacity: 0.55; }
+
+      .legend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 0.85rem; color: var(--ink-soft); }
+      .legend span { display: inline-flex; align-items: center; gap: 6px; }
+      .dot { width: 12px; height: 12px; border-radius: 50%; flex: none; }
+      .dot.lead { background: var(--felt); }
+      .dot.safe { background: var(--safe-ink); }
+      .dot.warn { background: var(--warn-bar); }
+      .dot.danger { background: var(--danger-bar); }
+
+      /* ---------- Game ---------- */
+      .game-top {
+        display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+        margin-bottom: 14px;
+      }
+      .chip {
+        display: inline-flex; align-items: center; gap: 6px;
+        background: var(--panel); border: 1px solid var(--line);
+        border-radius: 999px; padding: 7px 13px;
+        font-size: 0.88rem; font-weight: 600; box-shadow: var(--shadow);
+      }
+      .chip b { font-family: "Zilla Slab", serif; }
+      .chip.gold { border-color: var(--gold); background: var(--gold-soft); color: var(--gold); }
+      .spacer { flex: 1; }
+      .btn-ghost {
+        min-height: 44px; padding: 8px 14px; border-radius: 10px;
+        border: 1.5px solid var(--line); background: var(--panel);
+        color: var(--ink); font-weight: 600; font-size: 0.9rem;
+      }
+      .btn-ghost.danger-armed { border-color: var(--danger-bar); color: var(--danger-ink); background: var(--danger-bg); }
+
+      .banner {
+        border-radius: var(--radius); padding: 18px; margin-bottom: 16px;
+        background: var(--gold-soft); border: 2px solid var(--gold);
+        text-align: center;
+      }
+      .banner .trophy { font-size: 2rem; line-height: 1; }
+      .banner h2 { font-size: 1.5rem; margin: 6px 0 4px; }
+      .banner p { margin: 0 0 14px; color: var(--ink-soft); font-size: 0.95rem; }
+      .banner .row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+      .banner button { min-height: 46px; padding: 10px 20px; border-radius: 10px; font-weight: 700; font-size: 0.95rem; }
+      .banner .again { background: var(--felt); color: #fff; border: none; }
+      .banner .keep { background: transparent; border: 1.5px solid var(--gold); color: var(--gold); }
+      .ls-extend { margin-top: 14px; text-align: left; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+      .ls-extend label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--ink-soft); margin-bottom: 4px; }
+      .ls-extend .par-row { align-items: flex-end; }
+      .ls-extend .err { margin-top: 8px; }
+
+      .standings { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+      .player-row {
+        background: var(--panel); border: 1.5px solid var(--line);
+        border-radius: var(--radius); box-shadow: var(--shadow);
+        padding: 13px 15px;
+      }
+      .player-row.zone-warn { border-color: var(--warn-bar); background: var(--warn-bg); }
+      .player-row.zone-danger { border-color: var(--danger-bar); background: var(--danger-bg); }
+      .player-row.zone-out { border-color: var(--danger-bar); background: var(--danger-bg); opacity: 0.92; }
+      .player-row .top { display: flex; align-items: baseline; gap: 10px; }
+      .rank {
+        font-family: "Zilla Slab", serif; font-weight: 700; font-size: 1.05rem;
+        width: 30px; height: 30px; border-radius: 50%; flex: none;
+        display: inline-flex; align-items: center; justify-content: center;
+        background: var(--panel-soft); border: 1.5px solid var(--line); color: var(--ink-soft);
+        align-self: center;
+      }
+      .player-row.is-leader .rank { background: var(--lead-bg); border-color: var(--lead-bg); color: var(--lead-ink); }
+      .pname { font-weight: 700; font-size: 1.08rem; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .ptotal { font-family: "Zilla Slab", serif; font-weight: 700; font-size: 1.6rem; line-height: 1; }
+      .ptotal small { font-size: 0.8rem; font-family: "Public Sans", sans-serif; font-weight: 600; color: var(--ink-soft); }
+      .badge {
+        display: inline-block; font-size: 0.72rem; font-weight: 700;
+        letter-spacing: 0.04em; text-transform: uppercase;
+        padding: 3px 9px; border-radius: 999px; margin-left: 8px; vertical-align: 3px;
+      }
+      .badge.leader { background: var(--lead-bg); color: var(--lead-ink); }
+      .badge.dealer { background: var(--gold-soft); color: var(--gold); border: 1px solid var(--gold); }
+      .badge.warn { background: var(--warn-bar); color: #fff; }
+      .badge.danger { background: var(--danger-bar); color: #fff; }
+      .badge.out { background: var(--danger-ink); color: #fff; }
+      .bar-track { height: 9px; border-radius: 999px; background: var(--panel-soft); border: 1px solid var(--line); margin-top: 10px; overflow: hidden; }
+      .player-row.zone-warn .bar-track, .player-row.zone-danger .bar-track, .player-row.zone-out .bar-track { background: rgba(255,255,255,0.45); }
+      @media (prefers-color-scheme: dark) {
+        .player-row.zone-warn .bar-track, .player-row.zone-danger .bar-track, .player-row.zone-out .bar-track { background: rgba(0,0,0,0.3); }
+      }
+      .bar-fill { height: 100%; border-radius: 999px; background: var(--felt); transition: width 0.35s ease; }
+      .bar-fill.warn { background: var(--warn-bar); }
+      .bar-fill.danger, .bar-fill.out { background: var(--danger-bar); }
+      .sub-line { display: flex; justify-content: space-between; gap: 8px; margin-top: 7px; font-size: 0.82rem; color: var(--ink-soft); }
+      .player-row.zone-warn .sub-line, .player-row.zone-danger .sub-line, .player-row.zone-out .sub-line { color: inherit; opacity: 0.85; }
+
+      .entry-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+      @media (max-width: 420px) { .entry-grid { grid-template-columns: 1fr 1fr; } }
+      .entry-field label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--ink-soft); margin-bottom: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .entry-field input {
+        width: 100%; min-height: 48px; padding: 10px 12px;
+        border: 1.5px solid var(--line); border-radius: 10px;
+        background: var(--panel-soft); color: var(--ink);
+        font-size: 1.15rem; font-weight: 600; text-align: center;
+        font-family: "Zilla Slab", serif;
+      }
+      .entry-field input:focus { outline: 2px solid var(--felt); outline-offset: 1px; border-color: var(--felt); }
+      .entry-field input.invalid { border-color: var(--danger-bar); background: var(--danger-bg); }
+      .entry-field.is-out label { color: var(--danger-ink); }
+      .entry-field.is-out input {
+        border-style: dashed; border-color: var(--danger-bar);
+        background: var(--danger-bg); color: var(--danger-ink);
+        cursor: not-allowed; opacity: 0.75;
+      }
+      .entry-field.is-out input::placeholder { color: var(--danger-ink); opacity: 1; }
+      .entry-note { font-size: 0.85rem; color: var(--ink-soft); margin: 0 0 12px; }
+
+      .history-wrap { overflow: hidden; }
+      table.history { width: 100%; border-collapse: collapse; table-layout: fixed; }
+      table.history th, table.history td {
+        padding: 9px 4px; text-align: center; font-size: 0.92rem;
+        border-bottom: 1px solid var(--line);
+      }
+      table.history th { font-size: 0.78rem; color: var(--ink-soft); font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      table.history td { font-family: "Zilla Slab", serif; font-weight: 600; }
+      table.history td.rnd, table.history th.rnd { width: 52px; font-family: "Public Sans", sans-serif; }
+      table.history td.rnd { color: var(--ink-soft); font-size: 0.8rem; font-weight: 600; }
+      table.history td.cell { cursor: pointer; border-radius: 6px; }
+      table.history td.cell:active { background: var(--panel-soft); }
+      table.history td.zero { color: var(--ink-soft); }
+      table.history tfoot td { font-weight: 700; font-size: 1rem; border-bottom: none; border-top: 2px solid var(--felt); }
+      table.history tfoot td.tot-warn { color: var(--warn-ink); }
+      table.history tfoot td.tot-danger { color: var(--danger-ink); }
+      .del-round {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 32px; height: 32px; margin-left: 2px; border-radius: 50%;
+        border: none; background: transparent; color: var(--ink-soft);
+        font-size: 0.95rem; vertical-align: -7px; padding: 0;
+      }
+      td.cell input.edit {
+        width: 100%; min-height: 36px; text-align: center;
+        font-family: "Zilla Slab", serif; font-weight: 700; font-size: 1rem;
+        border: 1.5px solid var(--felt); border-radius: 6px;
+        background: var(--panel); color: var(--ink); padding: 2px;
+      }
+      .empty-note { color: var(--ink-soft); font-size: 0.92rem; text-align: center; padding: 14px 0 6px; margin: 0; }
+      .section-title { font-size: 1.15rem; margin-bottom: 12px; }
+      .err { color: var(--danger-ink); font-size: 0.9rem; font-weight: 600; margin: 0 0 10px; min-height: 1.2em; }
+      [hidden] { display: none !important; }
+
+      /* ---------- Scorer / Gamer view toggle ---------- */
+      .view-toggle {
+        display: flex; gap: 4px; padding: 4px;
+        background: var(--panel); border: 1px solid var(--line);
+        border-radius: 999px; box-shadow: var(--shadow);
+        margin-bottom: 14px;
+      }
+      .view-toggle button {
+        flex: 1; min-height: 46px; padding: 8px 12px;
+        border: none; border-radius: 999px; background: transparent;
+        color: var(--ink-soft); font-weight: 700; font-size: 1rem;
+      }
+      .view-toggle button.active { background: var(--felt); color: #fff; }
+      /* Gamer view is read-only: every scoring control disappears */
+      #gameView.view-gamer .scorer-only { display: none !important; }
+      table.history td.round-winner {
+        background: var(--lead-bg); color: var(--lead-ink); font-weight: 700;
+      }
+      .gamer-note { display: flex; align-items: center; gap: 8px; }
+      .winner-swatch {
+        width: 16px; height: 16px; border-radius: 4px; flex: none;
+        background: var(--lead-bg); display: inline-block;
+      }
+
+      /* ---------- Money & re-entry ---------- */
+      .money-line {
+        display: flex; justify-content: space-between; align-items: center; gap: 8px;
+        margin-top: 7px; font-size: 0.82rem; color: var(--ink-soft); flex-wrap: wrap;
+      }
+      .player-row.zone-warn .money-line, .player-row.zone-danger .money-line, .player-row.zone-out .money-line { color: inherit; opacity: 0.9; }
+      .money-line .paid b { font-family: "Zilla Slab", serif; font-size: 0.95rem; }
+      .btn-reenter {
+        min-height: 40px; padding: 8px 14px; border-radius: 10px;
+        border: none; background: var(--gold); color: #fff;
+        font-weight: 700; font-size: 0.88rem; box-shadow: var(--shadow);
+      }
+      .btn-reenter:active { filter: brightness(0.92); }
+      table.money { width: 100%; border-collapse: collapse; }
+      table.money th, table.money td { padding: 8px 4px; font-size: 0.92rem; border-bottom: 1px solid var(--line); text-align: left; }
+      table.money th { font-size: 0.78rem; color: var(--ink-soft); font-weight: 700; }
+      table.money th.num, table.money td.num { text-align: right; }
+      table.money td.amt { font-family: "Zilla Slab", serif; font-weight: 700; }
+      table.money tfoot td { border-bottom: none; border-top: 2px solid var(--gold); font-weight: 700; }
+      table.money tfoot td.amt { color: var(--gold); font-size: 1.05rem; }
+      .log-list { list-style: none; margin: 12px 0 0; padding: 0; font-size: 0.88rem; color: var(--ink-soft); }
+      .log-list li { padding: 7px 0; border-top: 1px dashed var(--line); line-height: 1.45; }
+      .log-list li b { color: var(--ink); }
+      table.history tr.adj td { font-size: 0.82rem; color: var(--gold); font-family: "Public Sans", sans-serif; font-weight: 600; background: var(--gold-soft); }
+      table.history tr.adj td.rnd { color: var(--gold); font-size: 0.72rem; }
+
+      /* ---------- Declare winner & game summary ---------- */
+      .btn-declare {
+        min-height: 44px; padding: 8px 16px; border-radius: 10px;
+        border: none; background: var(--gold); color: #fff;
+        font-weight: 700; font-size: 0.9rem; box-shadow: var(--shadow);
+        white-space: nowrap;
+      }
+      .btn-declare:active { filter: brightness(0.92); }
+      .btn-declare:disabled { opacity: 0.45; cursor: default; box-shadow: none; }
+      .btn-declare.armed { background: var(--danger-bar); }
+      .money-meta { font-size: 0.9rem; color: var(--ink-soft); margin: 0 0 10px; }
+      .money-meta b { color: var(--ink); font-family: "Zilla Slab", serif; }
+      .summary-result {
+        border: 2px solid var(--gold); background: var(--gold-soft);
+        border-radius: 12px; padding: 14px 16px; margin-bottom: 16px; text-align: center;
+      }
+      .summary-result .sr-title { font-family: "Zilla Slab", serif; font-weight: 700; font-size: 1.3rem; margin: 0 0 4px; }
+      .summary-result .sr-sub { margin: 0; font-size: 0.92rem; color: var(--ink-soft); line-height: 1.5; }
+      .summary-sub { font-size: 1rem; margin: 18px 0 10px; }
+      .btn-save-image {
+        width: 100%; min-height: 50px; margin-top: 16px; border: none; border-radius: 12px;
+        background: var(--felt); color: #fff; font-size: 1rem; font-weight: 700;
+        box-shadow: var(--shadow);
+      }
+      .btn-save-image:active { background: var(--felt-dark); }
+
+      /* ---------- Summary image preview overlay ---------- */
+      .img-overlay {
+        position: fixed; inset: 0; z-index: 60;
+        background: rgba(9, 24, 13, 0.94);
+        overflow-y: auto;
+        display: flex;
+        padding: calc(18px + env(safe-area-inset-top, 0px)) 16px calc(20px + env(safe-area-inset-bottom, 0px));
+      }
+      .img-overlay-inner { margin: auto; width: 100%; max-width: 440px; text-align: center; }
+      .img-overlay img {
+        display: block; width: 100%; height: auto;
+        border-radius: 10px; background: #fff;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+      }
+      .img-overlay-hint { color: #eef5e9; font-size: 0.95rem; line-height: 1.5; margin: 16px 4px 14px; }
+      .img-overlay-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+      .btn-share-img {
+        min-height: 50px; padding: 10px 30px; border: none; border-radius: 12px;
+        background: var(--felt); color: #fff; font-size: 1rem; font-weight: 700;
+      }
+      .btn-share-img:active { background: var(--felt-dark); }
+      .img-overlay .btn-ghost { background: #fff; min-height: 50px; padding: 10px 22px; }
+
+      /* ---------- Change par (mid-game) ---------- */
+      .par-edit { border-color: var(--gold); }
+      .par-edit-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+
+      /* ---------- Layout shells (single column by default) ---------- */
+      .setup-layout, .game-layout { display: block; }
+      .setup-layout + .btn-primary { margin-top: 16px; }
+
+      /* ---------- Mouse affordances (desktop) ---------- */
+      @media (hover: hover) {
+        .btn-primary:hover { background: var(--felt-dark); }
+        .share-line button:hover { background: var(--felt-dark); }
+        .btn-ghost:hover { border-color: var(--felt); color: var(--felt); }
+        .btn-ghost.danger-armed:hover { border-color: var(--danger-bar); color: var(--danger-ink); }
+        .stepper button:hover:not(:disabled) { background: var(--panel-soft); }
+        .par-chips button:hover { border-color: var(--gold); }
+        table.history td.cell:hover { background: var(--panel-soft); }
+        .del-round:hover { color: var(--danger-ink); background: var(--danger-bg); }
+        .btn-reenter:hover { filter: brightness(1.07); }
+        .btn-declare:hover:not(:disabled) { filter: brightness(1.07); }
+        .btn-save-image:hover { background: var(--felt-dark); }
+        .btn-share-img:hover { background: var(--felt-dark); }
+        .view-toggle button:hover:not(.active) { color: var(--felt); }
+      }
+
+      /* ---------- Short landscape screens (folded Duo / phones sideways) ---------- */
+      @media (max-height: 500px) and (orientation: landscape) {
+        .wrap { padding-top: calc(10px + env(safe-area-inset-top, 0px)); padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+        .setup-head { margin: 0 0 10px; }
+        .setup-head h1 { font-size: 1.55rem; }
+        .setup-head p { font-size: 0.92rem; }
+      }
+
+      /* ---------- Tablet / unfolded Duo portrait: setup cards side by side ---------- */
+      @media (min-width: 760px) {
+        .setup-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+        .setup-layout .card { margin-bottom: 0; }
+        .setup-layout + .btn-primary { margin-top: 16px; }
+      }
+      @media (min-width: 760px) and (max-width: 1099px) {
+        .setup-layout .name-grid { grid-template-columns: 1fr; }
+      }
+
+      /* ---------- Desktop & unfolded Duo landscape: two-pane game ---------- */
+      @media (min-width: 900px) {
+        .wrap { max-width: 1080px; padding-top: calc(32px + env(safe-area-inset-top, 0px)); }
+        .setup-head h1 { font-size: 2.4rem; }
+        .setup-head p { font-size: 1.05rem; max-width: 62ch; }
+        .card { padding: 22px; }
+        .game-layout { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 20px; align-items: start; }
+        #gamerView .standings { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .game-layout .standings { margin-bottom: 0; }
+        .ptotal { font-size: 1.8rem; }
+        .entry-grid { gap: 12px; }
+        table.history th, table.history td { padding: 12px 8px; font-size: 1rem; }
+        table.history th { font-size: 0.85rem; }
+        table.history td.rnd, table.history th.rnd { width: 64px; }
+        .del-round { width: 34px; height: 34px; }
+      }
+      @media (min-width: 1280px) {
+        .wrap { max-width: 1200px; }
+      }
+
+      /* ---------- iPhone Duo unfolded: keep panes clear of the hinge ---------- */
+      @media (horizontal-viewport-segments: 2) {
+        .wrap { max-width: none; }
+        .setup-layout { display: grid; grid-template-columns: 1fr 1fr; column-gap: 72px; align-items: start; }
+        .setup-layout .card { margin-bottom: 0; }
+        .game-layout { display: grid; grid-template-columns: 1fr 1fr; column-gap: 72px; align-items: start; }
+        .game-layout .standings { margin-bottom: 0; }
+        #gamerView { display: grid; grid-template-columns: 1fr 1fr; column-gap: 72px; align-items: start; }
+        #gamerView .standings { display: flex; margin-bottom: 0; }
+      }
+      /* Duo folded the tall way: stay a comfortable single column */
+      @media (vertical-viewport-segments: 2) {
+        .wrap { max-width: 680px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+
+      <div class="share-line">
+        <span class="share-text">Share this game: <b>https://is.gd/rummyscorekeeper</b></span>
+        <button type="button" id="copyLinkBtn">Copy</button>
+      </div>
+
+      <!-- ============ SETUP ============ -->
+      <section id="setupView">
+        <div class="setup-head">
+          <h1>Set up your game</h1>
+          <p>Add everyone at the table, pick the par score and the entry fee, and deal. The last player still under par — once everyone else has crossed it — wins the pot, so in rummy, you want to stay low.</p>
+        </div>
+
+        <div class="setup-layout">
+        <div class="card">
+          <h2>Players <span class="hint">2 to 8 at the table</span></h2>
+          <div class="stepper">
+            <button type="button" id="minusBtn" aria-label="Remove a player">−</button>
+            <div>
+              <div class="count" id="countDisplay">4</div>
+            </div>
+            <button type="button" id="plusBtn" aria-label="Add a player">+</button>
+            <span class="count-label">players</span>
+          </div>
+          <div class="name-grid" id="nameGrid" style="margin-top:16px;"></div>
+        </div>
+
+        <div class="card">
+          <h2>Par score <span class="hint">the score nobody wants to reach</span></h2>
+          <div class="par-row">
+            <div class="par-field">
+              <label for="parInput">Par</label>
+              <input class="par-input" id="parInput" type="number" inputmode="numeric" min="10" step="10" value="500" />
+            </div>
+            <div class="par-chips" id="parChips">
+              <button type="button" data-par="100">100</button>
+              <button type="button" data-par="250">250</button>
+              <button type="button" data-par="500" class="active">500</button>
+              <button type="button" data-par="1000">1000</button>
+            </div>
+          </div>
+          <p class="par-note">Crossing par puts a player out, but the game doesn't end there — it goes on while more than one player is still under par. Rows turn <b>amber</b> as a player closes in on par and <b>red</b> when they're nearly there or over it. Only when one player is left under par and everyone else has crossed will you be asked to end the game with that winner or keep playing with a bigger par.</p>
+        </div>
+
+        <div class="card">
+          <h2>Entry fee <span class="hint">the bet each player puts in</span></h2>
+          <div class="par-row">
+            <div class="par-field">
+              <label for="feeInput">Fee per player ($)</label>
+              <input class="par-input" id="feeInput" type="number" inputmode="decimal" min="0" step="1" value="10" />
+            </div>
+            <div class="par-chips" id="feeChips">
+              <button type="button" data-fee="0">Free</button>
+              <button type="button" data-fee="5">$5</button>
+              <button type="button" data-fee="10" class="active">$10</button>
+              <button type="button" data-fee="20">$20</button>
+              <button type="button" data-fee="25">$25</button>
+            </div>
+          </div>
+          <p class="par-note">Everyone pays the fee to join, so the pot starts at fee × players and the winner takes the pot. If a player goes over par, they can <b>re-enter</b>: pay the same fee again and come back in at the highest score among the players still in the game, <b>plus 1</b>. A new player can also join mid-game — they pay the same fee and start at that highest score.</p>
+        </div>
+        </div>
+
+        <button type="button" class="btn-primary" id="startBtn">Start game ♠</button>
+
+        <div class="card" style="margin-top:16px;">
+          <div class="legend">
+            <span><i class="dot lead"></i> Leading (lowest score)</span>
+            <span><i class="dot safe"></i> Comfortable</span>
+            <span><i class="dot warn"></i> Closing in on par</span>
+            <span><i class="dot danger"></i> Danger / over par</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ GAME ============ -->
+      <section id="gameView" hidden>
+        <div class="view-toggle" role="group" aria-label="Choose view">
+          <button type="button" id="scorerViewBtn" aria-pressed="true">Scorer view</button>
+          <button type="button" id="gamerViewBtn" aria-pressed="false">Gamer view</button>
+        </div>
+
+        <div class="game-top">
+          <span class="chip">Round <b id="roundChip">1</b></span>
+          <span class="chip">Dealer <b id="dealerChip">—</b></span>
+          <span class="chip gold">Par <b id="parChip">500</b></span>
+          <span class="chip gold">Pot <b id="potChip">$0</b></span>
+          <span class="chip">Entry <b id="feeChip">$0</b></span>
+          <button type="button" class="btn-ghost scorer-only" id="changeParBtn">Change par</button>
+          <button type="button" class="btn-ghost scorer-only" id="addPlayerBtn">Add player</button>
+          <span class="spacer"></span>
+          <button type="button" class="btn-declare scorer-only" id="declareBtn">Declare winner</button>
+          <button type="button" class="btn-ghost scorer-only" id="undoBtn">Undo round</button>
+          <button type="button" class="btn-ghost scorer-only" id="newGameBtn">New game</button>
+        </div>
+
+        <div class="card par-edit scorer-only" id="parEditPanel" hidden>
+          <h2 class="section-title">Change par score</h2>
+          <p class="money-meta">Current par is <b id="parEditCurrent">500</b>. Everyone's total stays exactly as it is — the Closing in, Danger and Over par marks simply move to the new par, and anyone now over it is out (with the usual Re-enter option).</p>
+          <div class="par-row">
+            <div class="par-field">
+              <label for="parEditInput">New par</label>
+              <input class="par-input" id="parEditInput" type="number" inputmode="numeric" min="10" step="10" value="500" />
+            </div>
+            <div class="par-chips" id="parEditChips">
+              <button type="button" data-par="100">100</button>
+              <button type="button" data-par="250">250</button>
+              <button type="button" data-par="500">500</button>
+              <button type="button" data-par="1000">1000</button>
+            </div>
+          </div>
+          <p class="err" id="parEditErr"></p>
+          <div class="par-edit-actions">
+            <button type="button" class="btn-declare" id="parEditConfirm">Set new par</button>
+            <button type="button" class="btn-ghost" id="parEditCancel">Cancel</button>
+          </div>
+        </div>
+
+        <div class="card par-edit scorer-only" id="joinPanel" hidden>
+          <h2 class="section-title">Add a player</h2>
+          <p class="money-meta" id="joinInfo"></p>
+          <div class="par-row">
+            <div class="par-field">
+              <label for="joinNameInput">Name</label>
+              <input class="par-input" id="joinNameInput" type="text" maxlength="20" placeholder="New player" autocomplete="off" />
+            </div>
+          </div>
+          <p class="err" id="joinErr"></p>
+          <div class="par-edit-actions">
+            <button type="button" class="btn-declare" id="joinConfirm">Add player</button>
+            <button type="button" class="btn-ghost" id="joinCancel">Cancel</button>
+          </div>
+        </div>
+
+        <div class="banner scorer-only" id="lastStandingPrompt" hidden>
+          <div class="trophy">🏆</div>
+          <h2 id="lsTitle">We have one winner</h2>
+          <p id="lsText"></p>
+          <div class="ls-extend" id="lsExtendForm" hidden>
+            <p class="money-meta" style="margin-bottom:10px;">Highest score at the table is <b id="lsHighest">0</b> pts. The new par has to be <b>greater than that</b> — everyone who was out comes back in under the new par, totals unchanged.</p>
+            <div class="par-row">
+              <div class="par-field">
+                <label for="lsParInput">New par</label>
+                <input class="par-input" id="lsParInput" type="number" inputmode="numeric" min="10" step="10" value="500" />
+              </div>
+              <div class="par-chips" id="lsParChips">
+                <button type="button" data-par="250">250</button>
+                <button type="button" data-par="500">500</button>
+                <button type="button" data-par="750">750</button>
+                <button type="button" data-par="1000">1000</button>
+              </div>
+            </div>
+            <p class="err" id="lsErr"></p>
+            <div class="par-edit-actions">
+              <button type="button" class="btn-declare" id="lsExtendConfirm">Set new par &amp; continue</button>
+              <button type="button" class="btn-ghost" id="lsExtendCancel">Back</button>
+            </div>
+          </div>
+          <div class="row" id="lsActions">
+            <button type="button" class="again" id="lsEndBtn">End game</button>
+            <button type="button" class="keep" id="lsExtendBtn">Continue — extend the par</button>
+          </div>
+        </div>
+
+        <div class="banner" id="winnerBanner" hidden>
+          <div class="trophy">🏆</div>
+          <h2 id="winnerTitle">Winner</h2>
+          <p id="winnerText"></p>
+          <div class="row scorer-only">
+            <button type="button" class="again" id="rematchBtn">Rematch — same players</button>
+            <button type="button" class="keep" id="keepPlayingBtn">Keep playing</button>
+          </div>
+        </div>
+
+        <div class="game-layout scorer-only">
+        <div class="standings" id="standings"></div>
+
+        <div class="game-side">
+        <div class="card">
+          <h2 class="section-title" id="entryTitle">Round 1 scores</h2>
+          <p class="err" id="entryErr"></p>
+          <div class="entry-grid" id="entryGrid"></div>
+          <p class="entry-note">Enter each player's points for this round. A blank box counts as 0 — but only the round winner can score 0. A player who is over par is knocked out: their box stays locked and they score nothing until they re-enter.</p>
+          <button type="button" class="btn-primary" id="addRoundBtn">Add round</button>
+        </div>
+
+        <div class="card history-wrap">
+          <h2 class="section-title">Game summary</h2>
+          <div id="summaryResult"></div>
+          <div id="moneyBody"></div>
+          <div id="reentryLog"></div>
+          <h3 class="summary-sub">Round history</h3>
+          <div id="historyBody"></div>
+          <p class="entry-note" style="margin-top:10px;">Tap or click any score in the table to fix it.</p>
+          <button type="button" class="btn-save-image" id="saveImageBtn">Save summary as image</button>
+        </div>
+
+        <div class="card">
+          <div class="legend">
+            <span><i class="dot lead"></i> Leading (lowest score)</span>
+            <span><i class="dot safe"></i> Comfortable</span>
+            <span><i class="dot warn"></i> Closing in on par</span>
+            <span><i class="dot danger"></i> Danger / over par</span>
+          </div>
+        </div>
+        </div>
+        </div>
+
+        <!-- Gamer view: read-only standings + round-by-round table -->
+        <div id="gamerView" hidden>
+          <div class="standings" id="gamerStandings"></div>
+          <div class="gamer-side">
+            <div class="card history-wrap">
+              <h2 class="section-title">Round by round</h2>
+              <div id="gamerHistoryBody"></div>
+              <p class="entry-note gamer-note" style="margin:10px 0 0;"><span class="winner-swatch" aria-hidden="true"></span>Green score = that player won the round (scored 0).</p>
+            </div>
+            <div class="card">
+              <div class="legend">
+                <span><i class="dot lead"></i> Leading (lowest score)</span>
+                <span><i class="dot safe"></i> Comfortable</span>
+                <span><i class="dot warn"></i> Closing in on par</span>
+                <span><i class="dot danger"></i> Danger / over par</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ============ SUMMARY IMAGE PREVIEW ============ -->
+    <div class="img-overlay" id="imgOverlay" hidden role="dialog" aria-modal="true" aria-label="Summary image preview">
+      <div class="img-overlay-inner">
+        <img id="overlayImg" alt="Rummy game summary" />
+        <p class="img-overlay-hint">Long-press the image and tap “Save to Photos” — or use the Share button below.</p>
+        <div class="img-overlay-actions">
+          <button type="button" class="btn-share-img" id="overlayShareBtn">Share</button>
+          <button type="button" class="btn-ghost" id="overlayCloseBtn">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        var MIN_PLAYERS = 2, MAX_PLAYERS = 8;
+        var state = {
+          playerCount: 4,
+          players: [],      // names, seating order
+          par: 500,
+          entryFee: 10,     // $ each player pays per entry
+          rounds: [],       // rounds[r][i] = points for player i in round r
+          satOut: [],       // satOut[r][i] = true if player i was over par before round r and sat it out (no score entered)
+          reentries: [],    // reentries[i] = how many times player i has bought back in
+          offsets: [],      // offsets[i] = score adjustment from re-entries (total = rounds sum + offset)
+          reentryLog: [],   // {name, fee, newScore, round} per re-entry, newest last
+          parChanges: [],   // {from, to, round} per mid-game par change, newest last
+          joinedAt: [],     // joinedAt[i] = rounds already played when player i joined (0 = in from the start)
+          joinLog: [],      // {name, fee, startScore, round} per mid-game join, newest last
+          bannerDismissedAt: -1, // rounds.length when winner banner was dismissed
+          declared: false,       // true once the winner has been declared from the game screen
+          viewMode: "scorer"     // "scorer" (scoring controls) or "gamer" (read-only scores)
+        };
+
+        // ---------- helpers ----------
+        function $(id) { return document.getElementById(id); }
+        function esc(s) {
+          return String(s).replace(/[&<>"']/g, function (c) {
+            return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+          });
+        }
+        function totals() {
+          var t = state.players.map(function () { return 0; });
+          state.rounds.forEach(function (round) {
+            round.forEach(function (v, i) { t[i] += v; });
+          });
+          state.offsets.forEach(function (v, i) { t[i] += v; });
+          return t;
+        }
+        function money(n) {
+          return "$" + (Math.round(n * 100) / 100).toLocaleString("en-US", { maximumFractionDigits: 2 });
+        }
+        function paidFor(i) {
+          return state.entryFee * (1 + (state.reentries[i] || 0));
+        }
+        function potTotal() {
+          var sum = 0;
+          state.players.forEach(function (_, i) { sum += paidFor(i); });
+          return sum;
+        }
+        function zone(total) {
+          var ratio = state.par > 0 ? total / state.par : 0;
+          if (total >= state.par) return "out";
+          if (ratio >= 0.9) return "danger";
+          if (ratio >= 0.7) return "warn";
+          return "safe";
+        }
+        function isOut(total) { return total >= state.par; }
+        function satOutAt(r, i) {
+          return !!(state.satOut[r] && state.satOut[r][i]);
+        }
+        function dealerIndex() {
+          return state.rounds.length % state.players.length;
+        }
+
+        // ---------- persistence: survive a refresh on this phone ----------
+        // The in-progress game is kept in this browser's own storage and
+        // restored on load, so an accidental refresh, tab close, or
+        // reopening the link on the same phone brings the game back.
+        // Starting a new game (back to setup) clears it.
+        var SAVE_KEY = "rummy-scorekeeper-game-v1";
+        function saveGame() {
+          try {
+            if (!state.players.length) return;
+            localStorage.setItem(SAVE_KEY, JSON.stringify({
+              v: 1,
+              players: state.players,
+              par: state.par,
+              entryFee: state.entryFee,
+              rounds: state.rounds,
+              satOut: state.satOut,
+              reentries: state.reentries,
+              offsets: state.offsets,
+              reentryLog: state.reentryLog,
+              parChanges: state.parChanges,
+              joinedAt: state.joinedAt,
+              joinLog: state.joinLog,
+              bannerDismissedAt: state.bannerDismissedAt,
+              declared: state.declared,
+              viewMode: state.viewMode
+            }));
+          } catch (e) { /* storage unavailable — the game just won't persist */ }
+        }
+        function clearSavedGame() {
+          try { localStorage.removeItem(SAVE_KEY); } catch (e) { /* ignore */ }
+        }
+        function restoreGame() {
+          var raw;
+          try { raw = localStorage.getItem(SAVE_KEY); } catch (e) { return false; }
+          if (!raw) return false;
+          var d;
+          try { d = JSON.parse(raw); } catch (e) { return false; }
+          if (!d || !Array.isArray(d.players)) return false;
+          var n = d.players.length;
+          if (n < MIN_PLAYERS || n > MAX_PLAYERS) return false;
+          for (var i = 0; i < n; i++) {
+            if (typeof d.players[i] !== "string") return false;
+          }
+          if (typeof d.par !== "number" || !(d.par >= 10)) return false;
+          if (typeof d.entryFee !== "number" || !(d.entryFee >= 0)) return false;
+          if (!Array.isArray(d.rounds)) return false;
+          for (var r = 0; r < d.rounds.length; r++) {
+            var round = d.rounds[r];
+            if (!Array.isArray(round) || round.length !== n) return false;
+            for (var j = 0; j < n; j++) {
+              if (typeof round[j] !== "number" || !isFinite(round[j])) return false;
+            }
+          }
+          function numArr(a) {
+            if (!Array.isArray(a) || a.length !== n) return null;
+            for (var k = 0; k < n; k++) {
+              if (typeof a[k] !== "number" || !isFinite(a[k])) return null;
+            }
+            return a.slice();
+          }
+          var satOut = d.rounds.map(function (_, r) {
+            var row = Array.isArray(d.satOut) ? d.satOut[r] : null;
+            var out = [];
+            for (var q = 0; q < n; q++) out.push(!!(Array.isArray(row) && row[q] === true));
+            return out;
+          });
+          var reentries = numArr(d.reentries);
+          var offsets = numArr(d.offsets);
+          var joinedAt = numArr(d.joinedAt);
+          if (!reentries || !offsets || !joinedAt) return false;
+          function logArr(a) {
+            if (!Array.isArray(a)) return [];
+            return a.filter(function (e) { return e && typeof e === "object"; });
+          }
+          state.players = d.players.slice();
+          state.par = d.par;
+          state.entryFee = d.entryFee;
+          state.rounds = d.rounds;
+          state.satOut = satOut;
+          state.reentries = reentries;
+          state.offsets = offsets;
+          state.reentryLog = logArr(d.reentryLog);
+          state.parChanges = logArr(d.parChanges);
+          state.joinedAt = joinedAt;
+          state.joinLog = logArr(d.joinLog);
+          state.bannerDismissedAt = typeof d.bannerDismissedAt === "number" ? d.bannerDismissedAt : -1;
+          state.declared = d.declared === true;
+          state.viewMode = d.viewMode === "gamer" ? "gamer" : "scorer";
+          state.playerCount = n;
+          return true;
+        }
+
+        // ---------- share link ----------
+        var copyBtn = $("copyLinkBtn");
+        var copyTimer = null;
+        function fallbackCopy(text) {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); } catch (e) { /* clipboard unavailable */ }
+          document.body.removeChild(ta);
+        }
+        copyBtn.addEventListener("click", function () {
+          var url = "https://is.gd/rummyscorekeeper";
+          function done() {
+            copyBtn.textContent = "Copied ✓";
+            clearTimeout(copyTimer);
+            copyTimer = setTimeout(function () { copyBtn.textContent = "Copy"; }, 2000);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done, function () {
+              fallbackCopy(url);
+              done();
+            });
+          } else {
+            fallbackCopy(url);
+            done();
+          }
+        });
+
+        // ---------- setup ----------
+        var nameGrid = $("nameGrid");
+        function renderNameFields() {
+          var existing = [];
+          nameGrid.querySelectorAll("input").forEach(function (inp) { existing.push(inp.value); });
+          nameGrid.innerHTML = "";
+          for (var i = 0; i < state.playerCount; i++) {
+            var div = document.createElement("div");
+            div.className = "name-field";
+            var label = document.createElement("label");
+            label.setAttribute("for", "name" + i);
+            label.textContent = "Player " + (i + 1);
+            var input = document.createElement("input");
+            input.id = "name" + i;
+            input.type = "text";
+            input.maxLength = 20;
+            input.placeholder = "Player " + (i + 1);
+            input.value = existing[i] || "";
+            input.autocomplete = "off";
+            div.appendChild(label);
+            div.appendChild(input);
+            nameGrid.appendChild(div);
+          }
+          $("countDisplay").textContent = state.playerCount;
+          $("minusBtn").disabled = state.playerCount <= MIN_PLAYERS;
+          $("plusBtn").disabled = state.playerCount >= MAX_PLAYERS;
+        }
+        $("minusBtn").addEventListener("click", function () {
+          if (state.playerCount > MIN_PLAYERS) { state.playerCount--; renderNameFields(); }
+        });
+        $("plusBtn").addEventListener("click", function () {
+          if (state.playerCount < MAX_PLAYERS) { state.playerCount++; renderNameFields(); }
+        });
+        $("parChips").addEventListener("click", function (e) {
+          var btn = e.target.closest("button[data-par]");
+          if (!btn) return;
+          $("parInput").value = btn.getAttribute("data-par");
+          syncParChips();
+        });
+        $("parInput").addEventListener("input", syncParChips);
+        function syncParChips() {
+          var v = $("parInput").value;
+          $("parChips").querySelectorAll("button").forEach(function (b) {
+            b.classList.toggle("active", b.getAttribute("data-par") === v);
+          });
+        }
+        $("feeChips").addEventListener("click", function (e) {
+          var btn = e.target.closest("button[data-fee]");
+          if (!btn) return;
+          $("feeInput").value = btn.getAttribute("data-fee");
+          syncFeeChips();
+        });
+        $("feeInput").addEventListener("input", syncFeeChips);
+        function syncFeeChips() {
+          var v = $("feeInput").value;
+          $("feeChips").querySelectorAll("button").forEach(function (b) {
+            b.classList.toggle("active", b.getAttribute("data-fee") === v);
+          });
+        }
+
+        $("startBtn").addEventListener("click", function () {
+          var names = [];
+          for (var i = 0; i < state.playerCount; i++) {
+            var v = $("name" + i).value.trim();
+            names.push(v || ("Player " + (i + 1)));
+          }
+          var par = parseInt($("parInput").value, 10);
+          if (isNaN(par) || par < 10) par = 500;
+          var fee = parseFloat($("feeInput").value);
+          if (isNaN(fee) || fee < 0) fee = 0;
+          state.players = names;
+          state.par = par;
+          state.entryFee = fee;
+          state.rounds = [];
+          state.satOut = [];
+          state.reentries = names.map(function () { return 0; });
+          state.offsets = names.map(function () { return 0; });
+          state.reentryLog = [];
+          state.parChanges = [];
+          state.joinedAt = names.map(function () { return 0; });
+          state.joinLog = [];
+          state.bannerDismissedAt = -1;
+          state.declared = false;
+          state.viewMode = "scorer";
+          $("parEditPanel").hidden = true;
+          $("joinPanel").hidden = true;
+          $("lastStandingPrompt").hidden = true;
+          $("setupView").hidden = true;
+          $("gameView").hidden = false;
+          renderGame();
+          window.scrollTo(0, 0);
+        });
+
+        // ---------- Scorer / Gamer views ----------
+        // One game, two views. Scorer view is the scoring interface;
+        // Gamer view is read-only — overall standings with the same
+        // colour coding, plus the round-by-round table with each round
+        // winner's score highlighted. Switching never touches game state.
+        function applyViewMode() {
+          var gamer = state.viewMode === "gamer";
+          $("gameView").classList.toggle("view-gamer", gamer);
+          $("gamerView").hidden = !gamer;
+          $("scorerViewBtn").classList.toggle("active", !gamer);
+          $("gamerViewBtn").classList.toggle("active", gamer);
+          $("scorerViewBtn").setAttribute("aria-pressed", gamer ? "false" : "true");
+          $("gamerViewBtn").setAttribute("aria-pressed", gamer ? "true" : "false");
+        }
+        function setViewMode(mode) {
+          if (state.viewMode === mode) return;
+          state.viewMode = mode;
+          // Panels belong to the scorer; don't leave one open behind Gamer view.
+          $("parEditPanel").hidden = true;
+          $("joinPanel").hidden = true;
+          applyViewMode();
+          saveGame();
+        }
+        $("scorerViewBtn").addEventListener("click", function () { setViewMode("scorer"); });
+        $("gamerViewBtn").addEventListener("click", function () { setViewMode("gamer"); });
+
+        // Standings rows, shared by both views so the colour coding is
+        // identical. Read-only (Gamer) rows drop the paid line, the
+        // Re-enter button and the dealer badge.
+        function standingsHTML(t, readOnly) {
+          var dealer = dealerIndex();
+          var order = state.players.map(function (_, i) { return i; })
+            .sort(function (a, b) { return t[a] - t[b]; });
+          var leaderTotal = t[order[0]];
+          var html = "";
+          order.forEach(function (pi, rank) {
+            var z = zone(t[pi]);
+            var isLeader = t[pi] === leaderTotal && state.rounds.length > 0;
+            var pct = Math.min(100, state.par > 0 ? (t[pi] / state.par) * 100 : 0);
+            var left = state.par - t[pi];
+            var badge = "";
+            if (z === "out") badge = '<span class="badge out">Over par</span>';
+            else if (z === "danger") badge = '<span class="badge danger">Danger</span>';
+            else if (z === "warn") badge = '<span class="badge warn">Closing in</span>';
+            if (isLeader) badge += '<span class="badge leader">Leading</span>';
+            if (!readOnly && pi === dealer) badge += '<span class="badge dealer">Deals next</span>';
+            var subRight = z === "out"
+              ? (t[pi] - state.par) + " over par"
+              : left + " pts from par";
+            var moneyLine = "";
+            if (!readOnly) {
+              var reCount = state.reentries[pi] || 0;
+              var paidLine = "Paid <b>" + money(paidFor(pi)) + "</b>"
+                + (reCount > 0 ? " · " + reCount + (reCount === 1 ? " re-entry" : " re-entries") : "");
+              var reenterBtn = "";
+              if (z === "out") {
+                reenterBtn = '<button type="button" class="btn-reenter" data-reenter="' + pi + '">'
+                  + (state.entryFee > 0 ? "Re-enter — pay " + money(state.entryFee) : "Re-enter")
+                  + "</button>";
+              }
+              moneyLine = '<div class="money-line"><span class="paid">' + paidLine + '</span>' + reenterBtn + '</div>';
+            }
+            html += '<div class="player-row zone-' + z + (isLeader ? " is-leader" : "") + '">'
+              + '<div class="top">'
+              + '<span class="rank">' + (rank + 1) + '</span>'
+              + '<span class="pname">' + esc(state.players[pi]) + badge + '</span>'
+              + '<span class="ptotal">' + t[pi] + ' <small>pts</small></span>'
+              + '</div>'
+              + '<div class="bar-track"><div class="bar-fill ' + (z === "safe" ? "" : z) + '" style="width:' + pct + '%"></div></div>'
+              + '<div class="sub-line"><span>' + Math.round(state.par > 0 ? (t[pi] / state.par) * 100 : 0) + '% of par</span><span>' + subRight + '</span></div>'
+              + moneyLine
+              + '</div>';
+          });
+          return html;
+        }
+
+        // ---------- game rendering ----------
+        function renderGame() {
+          var t = totals();
+          var roundNo = state.rounds.length + 1;
+          var dealer = dealerIndex();
+
+          $("roundChip").textContent = roundNo;
+          $("dealerChip").textContent = state.players[dealer];
+          $("parChip").textContent = state.par;
+          $("potChip").textContent = money(potTotal());
+          $("feeChip").textContent = money(state.entryFee);
+          $("entryTitle").textContent = "Round " + roundNo + " scores";
+          $("undoBtn").disabled = state.rounds.length === 0;
+          $("undoBtn").style.opacity = state.rounds.length === 0 ? "0.45" : "1";
+          var apBtn = $("addPlayerBtn");
+          var tableFull = state.players.length >= MAX_PLAYERS;
+          apBtn.disabled = tableFull;
+          apBtn.style.opacity = tableFull ? "0.45" : "1";
+          var dBtn = $("declareBtn");
+          dBtn.disabled = state.rounds.length === 0;
+          if (dBtn.dataset.armed !== "1") dBtn.textContent = "Declare winner";
+
+          $("standings").innerHTML = standingsHTML(t, false);
+          $("gamerStandings").innerHTML = standingsHTML(t, true);
+
+          renderEntry(t);
+          // Strict one-winner rule: while the prompt is waiting for a
+          // decision, the game is paused. Round entry is locked, Add
+          // player / Change par are hidden, and no Re-enter buttons are
+          // offered — the only ways forward are End game or extending
+          // the par. (Fixing a past score in the history below still
+          // works, since that can change who is left standing.)
+          var lsPending = shouldShowLastStanding(t);
+          $("addRoundBtn").disabled = lsPending;
+          $("entryGrid").querySelectorAll("input").forEach(function (inp) {
+            inp.disabled = lsPending || inp.dataset.out === "1";
+          });
+          $("changeParBtn").hidden = lsPending;
+          $("addPlayerBtn").hidden = lsPending;
+          $("standings").querySelectorAll("[data-reenter]").forEach(function (b) { b.hidden = lsPending; });
+          if (lsPending) {
+            $("parEditPanel").hidden = true;
+            $("joinPanel").hidden = true;
+            $("entryErr").textContent = "Decide the “We have one winner” prompt above first — end the game or extend the par — before adding the next round.";
+          }
+          renderResult(t);
+          renderMoney();
+          renderHistory(t);
+          renderGamerHistory(t);
+          renderLastStanding(t);
+          renderBanner(t);
+          applyViewMode();
+          saveGame();
+        }
+
+        // Last player standing: exactly one player still under par and
+        // everyone else over it. Mirrors the saved Scorebook behaviour —
+        // prompt to end the game or extend the par.
+        function lastStandingInfo(t) {
+          if (state.rounds.length === 0) return null;
+          var stillIn = [];
+          var outCount = 0;
+          t.forEach(function (v, i) {
+            if (v < state.par) stillIn.push(i);
+            else outCount++;
+          });
+          if (stillIn.length !== 1 || outCount === 0) return null;
+          var winnerIdx = stillIn[0];
+          var highest = Math.max.apply(null, t);
+          return { winnerIdx: winnerIdx, winnerTotal: t[winnerIdx], highest: highest, outCount: outCount };
+        }
+        function shouldShowLastStanding(t) {
+          if (state.declared) return false;
+          return !!lastStandingInfo(t);
+        }
+        function renderLastStanding(t) {
+          var prompt = $("lastStandingPrompt");
+          if (!shouldShowLastStanding(t)) {
+            // Only hide if the extend form isn't mid-edit for this same round;
+            // renderGame is called after every action, so hiding here is safe —
+            // End / Extend both set state before re-rendering.
+            if (prompt && !prompt.hidden) {
+              // If the form was open and totals changed (e.g. undo), close it.
+              var form = $("lsExtendForm");
+              if (form) form.hidden = true;
+              var actions = $("lsActions");
+              if (actions) actions.hidden = false;
+            }
+            prompt.hidden = true;
+            return;
+          }
+          var info = lastStandingInfo(t);
+          var name = state.players[info.winnerIdx];
+          $("lsTitle").textContent = "We have one winner — " + name;
+          var txt = "Everyone else has crossed par " + state.par + ". "
+            + name + " is the only player left in, at " + info.winnerTotal + " pts. "
+            + "End the game with " + name + " as winner, or keep playing by extending the par.";
+          if (state.entryFee > 0) {
+            txt += " If you end now, " + name + " takes the " + money(potTotal()) + " pot.";
+          }
+          $("lsText").textContent = txt;
+          // Preserve an open extend form across re-renders triggered while typing is not expected,
+          // but reset its helper values to current totals.
+          $("lsHighest").textContent = info.highest;
+          var wasHidden = prompt.hidden;
+          prompt.hidden = false;
+          if (wasHidden) prompt.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+
+        function renderEntry(t) {
+          if (!t) t = totals();
+          var grid = $("entryGrid");
+          grid.innerHTML = "";
+          state.players.forEach(function (name, i) {
+            // Knocked out (over par): no score can be entered for them
+            // until they re-enter (or the par is raised above their total).
+            var out = isOut(t[i]);
+            var div = document.createElement("div");
+            div.className = "entry-field" + (out ? " is-out" : "");
+            var label = document.createElement("label");
+            label.setAttribute("for", "score" + i);
+            label.textContent = out ? name + " — over par" : name;
+            var input = document.createElement("input");
+            input.id = "score" + i;
+            input.type = "number";
+            input.inputMode = "numeric";
+            input.enterKeyHint = i === state.players.length - 1 ? "done" : "next";
+            input.placeholder = out ? "Out" : "0";
+            input.autocomplete = "off";
+            input.disabled = out;
+            input.dataset.out = out ? "1" : "";
+            if (out) input.title = name + " is over par — re-enter to play again";
+            div.appendChild(label);
+            div.appendChild(input);
+            grid.appendChild(div);
+          });
+          $("entryErr").textContent = "";
+        }
+
+        function renderMoney() {
+          var buyIns = 0;
+          state.players.forEach(function (_, i) { buyIns += 1 + (state.reentries[i] || 0); });
+          var html = '<p class="money-meta">Entry fee <b>' + money(state.entryFee) + '</b> · '
+            + buyIns + (buyIns === 1 ? " buy-in" : " buy-ins") + ' · Pot <b>' + money(potTotal()) + "</b></p>";
+          html += '<table class="money"><thead><tr><th>Player</th><th class="num">Entries</th><th class="num">Paid in</th></tr></thead><tbody>';
+          state.players.forEach(function (n, i) {
+            html += "<tr><td>" + esc(n) + '</td><td class="num">' + (1 + (state.reentries[i] || 0))
+              + '</td><td class="num amt">' + money(paidFor(i)) + "</td></tr>";
+          });
+          html += '</tbody><tfoot><tr><td>Pot — winner takes it</td><td></td><td class="num amt">'
+            + money(potTotal()) + "</td></tr></tfoot></table>";
+          $("moneyBody").innerHTML = html;
+
+          var items = [];
+          state.reentryLog.forEach(function (e) {
+            items.push({ round: e.round, html: "<b>" + esc(e.name) + "</b> re-entered after round " + e.round + " for <b>"
+              + money(e.fee) + "</b> — back in at " + e.newScore + " pts, the highest score still in the game + 1." });
+          });
+          state.parChanges.forEach(function (e) {
+            items.push({ round: e.round, html: "<b>Par changed to " + e.to + "</b> after round " + e.round
+              + " (was " + e.from + ") — totals unchanged." });
+          });
+          state.joinLog.forEach(function (e) {
+            var when = e.round === 0 ? "at the start" : "after round " + e.round;
+            items.push({ round: e.round, html: "<b>" + esc(e.name) + "</b> joined " + when
+              + (e.fee > 0 ? ", paying <b>" + money(e.fee) + "</b> into the pot" : "")
+              + " — starts at " + e.startScore + " pts, the highest score still in the game." });
+          });
+          if (items.length === 0) {
+            $("reentryLog").innerHTML = "";
+            return;
+          }
+          items.sort(function (a, b) { return a.round - b.round; });
+          var log = '<ul class="log-list">';
+          items.forEach(function (it) { log += "<li>" + it.html + "</li>"; });
+          log += "</ul>";
+          $("reentryLog").innerHTML = log;
+        }
+
+        // Re-entry: a player over par pays the entry fee again and comes back
+        // in at the highest total among the players still under par, plus 1.
+        function reenter(pi) {
+          var t = totals();
+          if (t[pi] < state.par) return;
+          var active = state.players.map(function (_, i) { return i; })
+            .filter(function (i) { return i !== pi && t[i] < state.par; });
+          var target;
+          if (active.length > 0) {
+            target = Math.max.apply(null, active.map(function (i) { return t[i]; })) + 1;
+          } else {
+            var others = state.players.map(function (_, i) { return i; })
+              .filter(function (i) { return i !== pi; });
+            target = Math.min.apply(null, others.map(function (i) { return t[i]; })) + 1;
+          }
+          state.offsets[pi] += target - t[pi];
+          state.reentries[pi] = (state.reentries[pi] || 0) + 1;
+          state.reentryLog.push({
+            name: state.players[pi],
+            fee: state.entryFee,
+            newScore: target,
+            round: state.rounds.length
+          });
+          state.bannerDismissedAt = -1;
+          renderGame();
+        }
+
+        function renderHistory(t) {
+          var body = $("historyBody");
+          if (state.rounds.length === 0) {
+            body.innerHTML = '<p class="empty-note">No rounds yet — enter the first round\'s scores above.</p>';
+            return;
+          }
+          var html = '<table class="history"><thead><tr><th class="rnd">Rd</th>';
+          state.players.forEach(function (n) { html += "<th>" + esc(n) + "</th>"; });
+          html += "</tr></thead><tbody>";
+          state.rounds.forEach(function (round, r) {
+            html += '<tr><td class="rnd">' + (r + 1)
+              + '<button type="button" class="del-round" data-round="' + r + '" aria-label="Delete round ' + (r + 1) + '">×</button></td>';
+            round.forEach(function (v, i) {
+              if (r < (state.joinedAt[i] || 0) || satOutAt(r, i)) {
+                html += '<td class="zero">—</td>';
+              } else {
+                html += '<td class="cell' + (v === 0 ? " zero" : "") + '" tabindex="0" data-round="' + r + '" data-player="' + i + '">' + v + "</td>";
+              }
+            });
+            html += "</tr>";
+          });
+          var hasOffset = state.offsets.some(function (v) { return v !== 0; });
+          if (hasOffset) {
+            html += '<tr class="adj"><td class="rnd">Adj.</td>';
+            state.offsets.forEach(function (v) {
+              html += "<td>" + (v > 0 ? "+" + v : v) + "</td>";
+            });
+            html += "</tr>";
+          }
+          html += '</tbody><tfoot><tr><td class="rnd">Total</td>';
+          t.forEach(function (v) {
+            var z = zone(v);
+            var cls = z === "warn" ? "tot-warn" : (z === "danger" || z === "out") ? "tot-danger" : "";
+            html += '<td class="' + cls + '">' + v + "</td>";
+          });
+          html += "</tr></tfoot></table>";
+          body.innerHTML = html;
+        }
+
+        // Gamer view table: every player's score in every round, with the
+        // round winner's cell highlighted — the player who scored the game
+        // that round, i.e. the 0. A round with no zero highlights nothing,
+        // and sat-out / not-yet-joined rounds show "—" as in Scorer view.
+        // Read-only: no edit cells, no delete buttons.
+        function renderGamerHistory(t) {
+          var body = $("gamerHistoryBody");
+          if (state.rounds.length === 0) {
+            body.innerHTML = '<p class="empty-note">No rounds yet — scores will appear here as the scorer adds them.</p>';
+            return;
+          }
+          var html = '<table class="history"><thead><tr><th class="rnd">Rd</th>';
+          state.players.forEach(function (n) { html += "<th>" + esc(n) + "</th>"; });
+          html += "</tr></thead><tbody>";
+          state.rounds.forEach(function (round, r) {
+            html += '<tr><td class="rnd">' + (r + 1) + "</td>";
+            round.forEach(function (v, i) {
+              if (r < (state.joinedAt[i] || 0) || satOutAt(r, i)) {
+                html += '<td class="zero">—</td>';
+              } else if (v === 0) {
+                html += '<td class="round-winner" title="' + esc(state.players[i]) + ' won round ' + (r + 1) + '">' + v + "</td>";
+              } else {
+                html += "<td>" + v + "</td>";
+              }
+            });
+            html += "</tr>";
+          });
+          var hasOffset = state.offsets.some(function (v) { return v !== 0; });
+          if (hasOffset) {
+            html += '<tr class="adj"><td class="rnd">Adj.</td>';
+            state.offsets.forEach(function (v) {
+              html += "<td>" + (v > 0 ? "+" + v : v) + "</td>";
+            });
+            html += "</tr>";
+          }
+          html += '</tbody><tfoot><tr><td class="rnd">Total</td>';
+          t.forEach(function (v) {
+            var z = zone(v);
+            var cls = z === "warn" ? "tot-warn" : (z === "danger" || z === "out") ? "tot-danger" : "";
+            html += '<td class="' + cls + '">' + v + "</td>";
+          });
+          html += "</tr></tfoot></table>";
+          body.innerHTML = html;
+        }
+
+        // The game has a result only once a winner is declared — either
+        // from the last-player-standing banner, when exactly one player
+        // is left under par and everyone else is over it, or from the
+        // Declare winner button.
+        // One player crossing par while others are still in is NOT a
+        // result: play continues and nobody is declared the winner yet.
+        // Winner(s) = lowest total; ties share the win (and the pot).
+        function resultInfo(t) {
+          var crossed = t.some(function (v) { return v >= state.par; });
+          if (!state.declared) return null;
+          var min = Math.min.apply(null, t);
+          var winners = [];
+          t.forEach(function (v, i) { if (v === min) winners.push(i); });
+          var pot = potTotal();
+          return {
+            crossed: crossed,
+            min: min,
+            winners: winners,
+            pot: pot,
+            share: winners.length ? pot / winners.length : 0
+          };
+        }
+
+        // Result block at the top of the combined Game summary card.
+        function renderResult(t) {
+          var box = $("summaryResult");
+          var res = resultInfo(t);
+          if (!res) { box.innerHTML = ""; return; }
+          var names = res.winners.map(function (i) { return state.players[i]; });
+          var title, sub;
+          if (res.winners.length > 1) {
+            title = "🏆 " + names.join(" & ") + " share the win";
+            sub = "Tied for the lowest score at " + res.min + " points · Par " + state.par;
+            if (state.entryFee > 0) {
+              sub += "<br>Pot " + money(res.pot) + " split — " + money(res.share) + " each";
+            }
+          } else {
+            var w = res.winners[0];
+            title = "🏆 " + names[0] + " wins" + (state.entryFee > 0 ? " the " + money(res.pot) + " pot" : "");
+            sub = "Lowest score: " + res.min + " points · Par " + state.par;
+            if (state.entryFee > 0) {
+              sub += "<br>Paid in " + money(paidFor(w)) + " · Net gain " + money(res.pot - paidFor(w));
+            }
+          }
+          box.innerHTML = '<div class="summary-result"><p class="sr-title">' + esc(title)
+            + '</p><p class="sr-sub">' + sub + "</p></div>";
+        }
+
+        function renderBanner(t) {
+          var banner = $("winnerBanner");
+          var res = resultInfo(t);
+          // The one-winner prompt takes precedence — don't show both at once.
+          if (shouldShowLastStanding(t)) {
+            banner.hidden = true;
+            return;
+          }
+          if (!res || state.bannerDismissedAt === state.rounds.length) {
+            banner.hidden = true;
+            return;
+          }
+          var names = res.winners.map(function (i) { return state.players[i]; });
+          $("winnerTitle").textContent = res.winners.length > 1
+            ? "It's a tie!"
+            : names[0] + " wins!";
+          var parts = [];
+          if (res.winners.length > 1) {
+            parts.push(names.join(" and ") + " share the lowest score at " + res.min + " points.");
+          } else {
+            parts.push(names[0] + " takes it with the lowest score — " + res.min + " points.");
+          }
+          if (state.entryFee > 0) {
+            if (res.winners.length > 1) {
+              parts.push("They split the pot of " + money(res.pot) + " — " + money(res.share) + " each.");
+            } else {
+              parts.push(names[0] + " wins the pot of " + money(res.pot) + " — a net gain of "
+                + money(res.pot - paidFor(res.winners[0])) + " after paying in " + money(paidFor(res.winners[0])) + ".");
+            }
+          }
+          $("winnerText").textContent = parts.join(" ");
+          banner.hidden = false;
+        }
+
+        // ---------- game actions ----------
+        $("standings").addEventListener("click", function (e) {
+          var btn = e.target.closest("[data-reenter]");
+          if (!btn) return;
+          reenter(parseInt(btn.getAttribute("data-reenter"), 10));
+        });
+
+        $("addRoundBtn").addEventListener("click", function () {
+          // Belt and braces: never accept a round while the one-winner
+          // prompt is undecided (the button is disabled then anyway).
+          if (shouldShowLastStanding(totals())) {
+            $("entryErr").textContent = "Decide the “We have one winner” prompt above first — end the game or extend the par — before adding the next round.";
+            $("lastStandingPrompt").scrollIntoView({ behavior: "smooth", block: "center" });
+            return;
+          }
+          var before = totals();
+          var outFlags = state.players.map(function (_, i) { return isOut(before[i]); });
+          var inCount = outFlags.filter(function (o) { return !o; }).length;
+          if (inCount === 0) {
+            $("entryErr").textContent = "Everyone is over par — someone has to re-enter (or the par has to change) before the next round can be scored.";
+            return;
+          }
+          var round = [];
+          for (var i = 0; i < state.players.length; i++) {
+            // Knocked out: box is locked, they sit this round out and
+            // their total does not move until they re-enter.
+            if (outFlags[i]) { round.push(0); continue; }
+            var raw = $("score" + i).value.trim();
+            if (raw === "") { round.push(0); continue; }
+            var v = Number(raw);
+            if (!isFinite(v) || Math.floor(v) !== v) {
+              $("entryErr").textContent = "Scores must be whole numbers — check " + state.players[i] + "'s score.";
+              $("score" + i).focus();
+              return;
+            }
+            round.push(v);
+          }
+          // Zero-score rule, checked when Add Round is tapped: exactly one
+          // player can score 0 in a round — the one who won it. Two or more
+          // zeros would mean two winners, and all zeros means nobody scored.
+          // Blank boxes already count as 0 above, so they are covered too.
+          // Knocked-out players sitting the round out don't count either way.
+          var zeroIdx = [];
+          round.forEach(function (v, i) { if (v === 0 && !outFlags[i]) zeroIdx.push(i); });
+          if (zeroIdx.length > 1) {
+            var zeroNames = zeroIdx.map(function (i) { return state.players[i]; });
+            var nameList = zeroNames.length === 2
+              ? zeroNames.join(" and ")
+              : zeroNames.slice(0, -1).join(", ") + " and " + zeroNames[zeroNames.length - 1];
+            if (zeroIdx.length === inCount) {
+              $("entryErr").textContent = "Everyone still in can't score 0 in a round — only the player who won the round gets 0. Enter the other players' points.";
+            } else {
+              $("entryErr").textContent = "Only one player can score 0 in a round — " + nameList
+                + " all have 0, but two players can't win the same round. Enter the points for everyone except the winner.";
+            }
+            zeroIdx.slice(1).forEach(function (i) { $("score" + i).classList.add("invalid"); });
+            $("score" + zeroIdx[1]).focus();
+            $("score" + zeroIdx[1]).select();
+            return;
+          }
+          state.rounds.push(round);
+          state.satOut.push(outFlags);
+          renderGame();
+          var first = $("entryGrid").querySelector("input:not(:disabled)");
+          if (first) first.focus();
+        });
+
+        $("undoBtn").addEventListener("click", function () {
+          if (state.rounds.length === 0) return;
+          state.rounds.pop();
+          state.satOut.pop();
+          if (state.bannerDismissedAt > state.rounds.length) state.bannerDismissedAt = -1;
+          renderGame();
+        });
+
+        $("keepPlayingBtn").addEventListener("click", function () {
+          state.declared = false;
+          state.bannerDismissedAt = state.rounds.length;
+          $("winnerBanner").hidden = true;
+          renderGame();
+        });
+
+        // ---------- last player standing prompt ----------
+        function syncLsChips() {
+          var v = $("lsParInput").value;
+          $("lsParChips").querySelectorAll("button").forEach(function (b) {
+            b.classList.toggle("active", b.getAttribute("data-par") === v);
+          });
+        }
+        $("lsParChips").addEventListener("click", function (e) {
+          var btn = e.target.closest("button[data-par]");
+          if (!btn) return;
+          $("lsParInput").value = btn.getAttribute("data-par");
+          syncLsChips();
+        });
+        $("lsParInput").addEventListener("input", syncLsChips);
+        $("lsEndBtn").addEventListener("click", function () {
+          // End game: declare the last-standing player the winner.
+          // resultInfo() already picks the lowest total, which is that player.
+          state.declared = true;
+          state.bannerDismissedAt = -1;
+          $("lsExtendForm").hidden = true;
+          $("lsActions").hidden = false;
+          $("lastStandingPrompt").hidden = true;
+          renderGame();
+          var wb = $("winnerBanner");
+          if (wb && !wb.hidden) wb.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+        $("lsExtendBtn").addEventListener("click", function () {
+          var t = totals();
+          var info = lastStandingInfo(t);
+          if (!info) return;
+          $("lsHighest").textContent = info.highest;
+          // Suggest a par comfortably above the highest score.
+          var suggested = info.highest + 100;
+          // Round suggestion up to a clean 50.
+          suggested = Math.ceil(suggested / 50) * 50;
+          $("lsParInput").value = suggested;
+          $("lsErr").textContent = "";
+          syncLsChips();
+          $("lsExtendForm").hidden = false;
+          $("lsActions").hidden = true;
+          $("lsParInput").focus();
+          $("lsParInput").select();
+        });
+        $("lsExtendCancel").addEventListener("click", function () {
+          $("lsExtendForm").hidden = true;
+          $("lsActions").hidden = false;
+          $("lsErr").textContent = "";
+        });
+        $("lsExtendConfirm").addEventListener("click", function () {
+          var t = totals();
+          var info = lastStandingInfo(t);
+          var highest = info ? info.highest : Math.max.apply(null, t);
+          var newPar = parseInt($("lsParInput").value, 10);
+          if (isNaN(newPar) || newPar < 10) {
+            $("lsErr").textContent = "Enter a par of at least 10.";
+            $("lsParInput").focus();
+            return;
+          }
+          if (newPar <= highest) {
+            $("lsErr").textContent = "New par must be greater than the highest score — " + highest + " pts. Enter more than " + highest + ".";
+            $("lsParInput").focus();
+            $("lsParInput").select();
+            return;
+          }
+          state.parChanges.push({ from: state.par, to: newPar, round: state.rounds.length });
+          state.par = newPar;
+          state.declared = false;
+          state.bannerDismissedAt = -1;
+          $("lsExtendForm").hidden = true;
+          $("lsActions").hidden = false;
+          $("lastStandingPrompt").hidden = true;
+          renderGame();
+        });
+
+        // Declare winner: first tap arms, second tap ends the game with the
+        // current lowest scorer(s) as winner(s).
+        var declareBtn = $("declareBtn");
+        var declareArmTimer = null;
+        function resetDeclareBtn() {
+          declareBtn.dataset.armed = "";
+          declareBtn.textContent = "Declare winner";
+          declareBtn.classList.remove("armed");
+        }
+        declareBtn.addEventListener("click", function () {
+          if (state.rounds.length === 0) return;
+          if (declareBtn.dataset.armed === "1") {
+            clearTimeout(declareArmTimer);
+            resetDeclareBtn();
+            state.declared = true;
+            state.bannerDismissedAt = -1;
+            renderGame();
+            $("winnerBanner").scrollIntoView({ behavior: "smooth", block: "center" });
+          } else {
+            declareBtn.dataset.armed = "1";
+            declareBtn.textContent = "Tap again to confirm winner";
+            declareBtn.classList.add("armed");
+            declareArmTimer = setTimeout(resetDeclareBtn, 3000);
+          }
+        });
+
+        // ---------- change par mid-game ----------
+        // Totals, rounds and the dealer rotation are untouched; only the par
+        // moves, so zones/highlights recompute and anyone now over par is out
+        // with the usual Re-enter option. A declared result is cleared so
+        // winner evaluation runs live against the new par.
+        var parEditPanel = $("parEditPanel");
+        function syncParEditChips() {
+          var v = $("parEditInput").value;
+          $("parEditChips").querySelectorAll("button").forEach(function (b) {
+            b.classList.toggle("active", b.getAttribute("data-par") === v);
+          });
+        }
+        $("parEditChips").addEventListener("click", function (e) {
+          var btn = e.target.closest("button[data-par]");
+          if (!btn) return;
+          $("parEditInput").value = btn.getAttribute("data-par");
+          syncParEditChips();
+        });
+        $("parEditInput").addEventListener("input", syncParEditChips);
+        $("changeParBtn").addEventListener("click", function () {
+          joinPanel.hidden = true;
+          $("parEditCurrent").textContent = state.par;
+          $("parEditInput").value = state.par;
+          $("parEditErr").textContent = "";
+          syncParEditChips();
+          parEditPanel.hidden = false;
+          parEditPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          $("parEditInput").focus();
+        });
+        $("parEditCancel").addEventListener("click", function () {
+          parEditPanel.hidden = true;
+        });
+        $("parEditConfirm").addEventListener("click", function () {
+          var newPar = parseInt($("parEditInput").value, 10);
+          if (isNaN(newPar) || newPar < 10) {
+            $("parEditErr").textContent = "Enter a par of at least 10.";
+            $("parEditInput").focus();
+            return;
+          }
+          if (newPar === state.par) { parEditPanel.hidden = true; return; }
+          state.parChanges.push({ from: state.par, to: newPar, round: state.rounds.length });
+          state.par = newPar;
+          state.declared = false;
+          state.bannerDismissedAt = -1;
+          parEditPanel.hidden = true;
+          renderGame();
+        });
+
+        // ---------- add a player mid-game ----------
+        // A brand-new player can join while the game is running: they pay
+        // the entry fee into the pot (a first buy-in, so the pot and their
+        // paid-in total grow exactly like everyone else's) and start at the
+        // highest total among the players still under par (a re-entry, by
+        // contrast, comes back at that highest total + 1). The start score
+        // rides in offsets[], and rounds already played stay blank ("—")
+        // for them via joinedAt[].
+        var joinPanel = $("joinPanel");
+        function joinTarget() {
+          var t = totals();
+          var active = state.players.map(function (_, i) { return i; })
+            .filter(function (i) { return t[i] < state.par; });
+          if (active.length > 0) {
+            return Math.max.apply(null, active.map(function (i) { return t[i]; }));
+          }
+          return Math.min.apply(null, t);
+        }
+        $("addPlayerBtn").addEventListener("click", function () {
+          if (state.players.length >= MAX_PLAYERS) return;
+          parEditPanel.hidden = true;
+          var target = joinTarget();
+          $("joinInfo").innerHTML = (state.entryFee > 0
+            ? "They pay the <b>" + money(state.entryFee) + "</b> entry fee into the pot and start at <b>" + target + " pts</b>"
+            : "They start at <b>" + target + " pts</b>")
+            + " — the highest score among the players still in the game. Rounds already played stay blank for them.";
+          $("joinNameInput").value = "";
+          $("joinErr").textContent = "";
+          joinPanel.hidden = false;
+          joinPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          $("joinNameInput").focus();
+        });
+        $("joinCancel").addEventListener("click", function () {
+          joinPanel.hidden = true;
+        });
+        $("joinNameInput").addEventListener("keydown", function (e) {
+          if (e.key === "Enter") { e.preventDefault(); $("joinConfirm").click(); }
+        });
+        $("joinConfirm").addEventListener("click", function () {
+          if (state.players.length >= MAX_PLAYERS) {
+            $("joinErr").textContent = "The table is full — " + MAX_PLAYERS + " players max.";
+            return;
+          }
+          var name = $("joinNameInput").value.trim() || ("Player " + (state.players.length + 1));
+          var target = joinTarget();
+          state.players.push(name);
+          state.reentries.push(0);
+          state.offsets.push(target);
+          state.joinedAt.push(state.rounds.length);
+          state.rounds.forEach(function (round) { round.push(0); });
+          state.satOut.forEach(function (row) { row.push(false); });
+          state.joinLog.push({
+            name: name,
+            fee: state.entryFee,
+            startScore: target,
+            round: state.rounds.length
+          });
+          state.declared = false;
+          state.bannerDismissedAt = -1;
+          joinPanel.hidden = true;
+          renderGame();
+        });
+
+        $("rematchBtn").addEventListener("click", function () {
+          state.rounds = [];
+          state.satOut = [];
+          state.reentries = state.players.map(function () { return 0; });
+          state.offsets = state.players.map(function () { return 0; });
+          state.reentryLog = [];
+          state.parChanges = [];
+          state.joinedAt = state.players.map(function () { return 0; });
+          state.joinLog = [];
+          joinPanel.hidden = true;
+          state.bannerDismissedAt = -1;
+          state.declared = false;
+          var lsForm = $("lsExtendForm"); if (lsForm) lsForm.hidden = true;
+          var lsAct = $("lsActions"); if (lsAct) lsAct.hidden = false;
+          var lsPrompt = $("lastStandingPrompt"); if (lsPrompt) lsPrompt.hidden = true;
+          renderGame();
+          window.scrollTo(0, 0);
+        });
+
+        var newGameBtn = $("newGameBtn");
+        var armTimer = null;
+        newGameBtn.addEventListener("click", function () {
+          if (newGameBtn.dataset.armed === "1") {
+            clearTimeout(armTimer);
+            newGameBtn.dataset.armed = "";
+            newGameBtn.textContent = "New game";
+            newGameBtn.classList.remove("danger-armed");
+            // back to setup, keeping names for a quick edit — the setup
+            // stepper follows the roster, so a mid-game joiner is kept too.
+            // The saved in-progress game is cleared: a refresh on the setup
+            // screen now starts clean instead of resurrecting this game.
+            clearSavedGame();
+            $("gameView").hidden = true;
+            $("setupView").hidden = false;
+            state.playerCount = Math.min(MAX_PLAYERS, state.players.length);
+            renderNameFields();
+            state.players.forEach(function (n, i) {
+              var inp = $("name" + i);
+              if (inp) inp.value = n;
+            });
+            $("feeInput").value = state.entryFee;
+            syncFeeChips();
+            window.scrollTo(0, 0);
+          } else {
+            newGameBtn.dataset.armed = "1";
+            newGameBtn.textContent = "Tap again to confirm";
+            newGameBtn.classList.add("danger-armed");
+            armTimer = setTimeout(function () {
+              newGameBtn.dataset.armed = "";
+              newGameBtn.textContent = "New game";
+              newGameBtn.classList.remove("danger-armed");
+            }, 3000);
+          }
+        });
+
+        // history: delete a round / edit a cell
+        $("historyBody").addEventListener("click", function (e) {
+          var del = e.target.closest(".del-round");
+          if (del) {
+            var delIdx = parseInt(del.getAttribute("data-round"), 10);
+            state.rounds.splice(delIdx, 1);
+            state.satOut.splice(delIdx, 1);
+            if (state.bannerDismissedAt > state.rounds.length) state.bannerDismissedAt = -1;
+            renderGame();
+            return;
+          }
+          var cell = e.target.closest("td.cell");
+          if (!cell || cell.querySelector("input")) return;
+          var r = parseInt(cell.getAttribute("data-round"), 10);
+          var p = parseInt(cell.getAttribute("data-player"), 10);
+          var old = state.rounds[r][p];
+          cell.innerHTML = "";
+          var input = document.createElement("input");
+          input.className = "edit";
+          input.type = "number";
+          input.inputMode = "numeric";
+          input.value = old;
+          cell.appendChild(input);
+          input.focus();
+          input.select();
+          var done = false;
+          function commit(save) {
+            if (done) return;
+            done = true;
+            if (save) {
+              var v = Number(input.value);
+              if (isFinite(v) && Math.floor(v) === v) state.rounds[r][p] = v;
+            }
+            renderGame();
+          }
+          input.addEventListener("blur", function () { commit(true); });
+          input.addEventListener("keydown", function (ev) {
+            if (ev.key === "Enter") { ev.preventDefault(); commit(true); }
+            if (ev.key === "Escape") { commit(false); }
+          });
+        });
+
+        // Typing in a flagged score box clears its invalid highlight
+        $("entryGrid").addEventListener("input", function (e) {
+          if (e.target && e.target.classList) e.target.classList.remove("invalid");
+        });
+
+        // Keyboard: Enter / arrows move through score boxes, Enter on the last adds the round
+        $("entryGrid").addEventListener("keydown", function (e) {
+          var idx = parseInt(e.target.id.replace("score", ""), 10);
+          if (isNaN(idx)) return;
+          if (e.key === "Enter") {
+            e.preventDefault();
+            var next = null;
+            for (var k = idx + 1; k < state.players.length; k++) {
+              var cand = $("score" + k);
+              if (cand && !cand.disabled) { next = cand; break; }
+            }
+            if (next) next.focus();
+            else $("addRoundBtn").click();
+            return;
+          }
+          var step = null;
+          if (e.key === "ArrowRight") step = 1;
+          else if (e.key === "ArrowLeft") step = -1;
+          else if (e.key === "ArrowDown") step = 2;
+          else if (e.key === "ArrowUp") step = -2;
+          if (step !== null) {
+            for (var target = idx + step; target >= 0 && target < state.players.length; target += step) {
+              var el = $("score" + target);
+              if (el && !el.disabled) { e.preventDefault(); el.focus(); el.select(); break; }
+            }
+          }
+        });
+
+        // Keyboard: Enter or Space on a focused history cell opens it for editing
+        $("historyBody").addEventListener("keydown", function (e) {
+          if (e.key !== "Enter" && e.key !== " ") return;
+          var cell = e.target.closest ? e.target.closest("td.cell") : null;
+          if (!cell || cell.querySelector("input")) return;
+          e.preventDefault();
+          cell.click();
+        });
+
+        // ---------- save summary as image ----------
+        function fitText(ctx, text, maxW) {
+          if (ctx.measureText(text).width <= maxW) return text;
+          var s = text;
+          while (s.length > 1 && ctx.measureText(s + "…").width > maxW) s = s.slice(0, -1);
+          return s + "…";
+        }
+        function roundRectPath(ctx, x, y, w, h, r) {
+          ctx.beginPath();
+          ctx.moveTo(x + r, y);
+          ctx.arcTo(x + w, y, x + w, y + h, r);
+          ctx.arcTo(x + w, y + h, x, y + h, r);
+          ctx.arcTo(x, y + h, x, y, r);
+          ctx.arcTo(x, y, x + w, y, r);
+          ctx.closePath();
+        }
+
+        $("saveImageBtn").addEventListener("click", function () {
+          var btn = $("saveImageBtn");
+          var t = totals();
+          var res = resultInfo(t);
+          var n = state.players.length;
+          var order = state.players.map(function (_, i) { return i; })
+            .sort(function (a, b) { return t[a] - t[b]; });
+          var now = new Date();
+          var dateStr = now.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+          var mm = String(now.getMonth() + 1); if (mm.length < 2) mm = "0" + mm;
+          var dd = String(now.getDate()); if (dd.length < 2) dd = "0" + dd;
+          var fileName = "rummy-summary-" + now.getFullYear() + "-" + mm + "-" + dd + ".png";
+
+          var W = 440, pad = 26, scale = 2;
+          var headerH = 96, winnerH = res ? 88 : 0, metaH = 34;
+          var standTitleH = 30, standRowH = 42;
+          var histTitleH = 32, histHeadH = 30, histRowH = 32, histTotH = 40;
+          var histBlock = state.rounds.length ? histHeadH + histRowH * state.rounds.length + histTotH : 26;
+          var H = headerH + 18 + (res ? winnerH + 16 : 0) + metaH
+            + standTitleH + standRowH * n + 16
+            + histTitleH + histBlock + 60;
+
+          var canvas = document.createElement("canvas");
+          canvas.width = W * scale;
+          canvas.height = H * scale;
+          var ctx = canvas.getContext("2d");
+          ctx.scale(scale, scale);
+
+          var ink = "#1c2b1e", soft = "#4c5c4e", felt = "#17613a",
+              gold = "#a97b0f", goldSoft = "#f7ecd2", line = "#ccd6bd", panelSoft = "#f5f7ee";
+          var serif = '"Zilla Slab", Georgia, serif';
+          var sans = '"Public Sans", Helvetica, Arial, sans-serif';
+
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, W, H);
+
+          // header band
+          ctx.fillStyle = felt;
+          ctx.fillRect(0, 0, W, headerH);
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "700 27px " + serif;
+          ctx.textAlign = "left";
+          ctx.textBaseline = "alphabetic";
+          ctx.fillText("Rummy Scorekeeper", pad, 44);
+          ctx.fillStyle = "rgba(255,255,255,0.85)";
+          ctx.font = "500 14px " + sans;
+          ctx.fillText("Game summary · " + dateStr, pad, 72);
+
+          var y = headerH + 18;
+
+          // winner strip
+          if (res) {
+            var names = res.winners.map(function (i) { return state.players[i]; });
+            roundRectPath(ctx, pad, y, W - pad * 2, winnerH, 12);
+            ctx.fillStyle = goldSoft;
+            ctx.fill();
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = gold;
+            ctx.stroke();
+            ctx.textAlign = "center";
+            ctx.fillStyle = ink;
+            ctx.font = "700 21px " + serif;
+            var wTitle = res.winners.length > 1
+              ? "🏆 " + names.join(" & ") + " share the win"
+              : "🏆 " + names[0] + " wins" + (state.entryFee > 0 ? " the " + money(res.pot) + " pot" : "");
+            ctx.fillText(fitText(ctx, wTitle, W - pad * 2 - 24), W / 2, y + 36);
+            ctx.fillStyle = soft;
+            ctx.font = "500 14px " + sans;
+            var wSub;
+            if (res.winners.length > 1) {
+              wSub = "Tied at " + res.min + " points · Par " + state.par
+                + (state.entryFee > 0 ? " · Pot split — " + money(res.share) + " each" : "");
+            } else if (state.entryFee > 0) {
+              wSub = "Lowest score " + res.min + " · Paid in " + money(paidFor(res.winners[0]))
+                + " · Net gain " + money(res.pot - paidFor(res.winners[0]));
+            } else {
+              wSub = "Lowest score " + res.min + " points · Par " + state.par;
+            }
+            ctx.fillText(fitText(ctx, wSub, W - pad * 2 - 24), W / 2, y + 62);
+            ctx.textAlign = "left";
+            y += winnerH + 16;
+          }
+
+          // meta line
+          ctx.fillStyle = soft;
+          ctx.font = "500 13.5px " + sans;
+          var meta = "Par " + state.par + " · Entry fee " + money(state.entryFee)
+            + " · Pot " + money(potTotal()) + " · " + state.rounds.length
+            + (state.rounds.length === 1 ? " round" : " rounds") + " played";
+          ctx.fillText(fitText(ctx, meta, W - pad * 2), pad, y + 14);
+          y += metaH;
+
+          // final standings
+          ctx.fillStyle = ink;
+          ctx.font = "700 17px " + serif;
+          ctx.fillText("Final standings", pad, y + 20);
+          y += standTitleH;
+          var scoreRight = W - pad - 118;
+          order.forEach(function (pi, rank) {
+            var isWinner = res && res.winners.indexOf(pi) !== -1;
+            var label = (rank + 1) + ".  " + (isWinner ? "🏆 " : "") + state.players[pi];
+            ctx.fillStyle = ink;
+            ctx.font = "600 16px " + sans;
+            ctx.fillText(fitText(ctx, label, scoreRight - pad - 8), pad, y + 27);
+            ctx.font = "700 18px " + serif;
+            ctx.textAlign = "right";
+            ctx.fillText(t[pi] + " pts", scoreRight, y + 27);
+            ctx.fillStyle = soft;
+            ctx.font = "500 12.5px " + sans;
+            var entries = 1 + (state.reentries[pi] || 0);
+            ctx.fillText("Paid " + money(paidFor(pi)) + " · ×" + entries, W - pad, y + 27);
+            ctx.textAlign = "left";
+            ctx.strokeStyle = line;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(pad, y + standRowH);
+            ctx.lineTo(W - pad, y + standRowH);
+            ctx.stroke();
+            y += standRowH;
+          });
+          y += 16;
+
+          // round history
+          ctx.fillStyle = ink;
+          ctx.font = "700 17px " + serif;
+          ctx.fillText("Round history", pad, y + 20);
+          y += histTitleH;
+          if (state.rounds.length === 0) {
+            ctx.fillStyle = soft;
+            ctx.font = "500 14px " + sans;
+            ctx.fillText("No rounds played yet.", pad, y + 16);
+            y += 26;
+          } else {
+            var rdW = 36;
+            var colW = (W - pad * 2 - rdW) / n;
+            ctx.font = "700 12px " + sans;
+            ctx.fillStyle = soft;
+            ctx.textAlign = "left";
+            ctx.fillText("Rd", pad, y + 20);
+            state.players.forEach(function (nm, i) {
+              ctx.textAlign = "center";
+              ctx.fillText(fitText(ctx, nm, colW - 6), pad + rdW + colW * i + colW / 2, y + 20);
+            });
+            ctx.textAlign = "left";
+            ctx.strokeStyle = line;
+            ctx.beginPath();
+            ctx.moveTo(pad, y + histHeadH);
+            ctx.lineTo(W - pad, y + histHeadH);
+            ctx.stroke();
+            y += histHeadH;
+            ctx.font = "600 14.5px " + serif;
+            state.rounds.forEach(function (round, r) {
+              ctx.fillStyle = soft;
+              ctx.font = "600 12.5px " + sans;
+              ctx.fillText(String(r + 1), pad, y + 21);
+              ctx.fillStyle = ink;
+              ctx.font = "600 14.5px " + serif;
+              round.forEach(function (v, i) {
+                ctx.textAlign = "center";
+                ctx.fillText(r < (state.joinedAt[i] || 0) || satOutAt(r, i) ? "—" : String(v), pad + rdW + colW * i + colW / 2, y + 21);
+              });
+              ctx.textAlign = "left";
+              ctx.strokeStyle = line;
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(pad, y + histRowH);
+              ctx.lineTo(W - pad, y + histRowH);
+              ctx.stroke();
+              y += histRowH;
+            });
+            ctx.strokeStyle = felt;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(pad, y + 1);
+            ctx.lineTo(W - pad, y + 1);
+            ctx.stroke();
+            ctx.fillStyle = ink;
+            ctx.font = "700 15.5px " + serif;
+            ctx.fillText("Total", pad, y + 26);
+            t.forEach(function (v, i) {
+              ctx.textAlign = "center";
+              ctx.fillText(String(v), pad + rdW + colW * i + colW / 2, y + 26);
+            });
+            ctx.textAlign = "left";
+            y += histTotH;
+          }
+
+          // footer
+          ctx.fillStyle = soft;
+          ctx.font = "500 11px " + sans;
+          ctx.textAlign = "center";
+          ctx.fillText("https://is.gd/rummyscorekeeper", W / 2, H - 24);
+          ctx.textAlign = "left";
+
+          // Delivery: show the PNG in a full-screen preview overlay. The
+          // long-press "Save to Photos" route works even in in-app webviews
+          // where navigator.share and programmatic downloads do nothing.
+          pendingImage = { file: null, blob: null, dataUrl: canvas.toDataURL("image/png"), objectUrl: null, fileName: fileName };
+          if (canvas.toBlob) {
+            canvas.toBlob(function (blob) {
+              if (blob) {
+                pendingImage.blob = blob;
+                pendingImage.objectUrl = URL.createObjectURL(blob);
+                try { pendingImage.file = new File([blob], fileName, { type: "image/png" }); }
+                catch (e) { pendingImage.file = null; }
+              }
+              showImageOverlay();
+            }, "image/png");
+          } else {
+            showImageOverlay();
+          }
+        });
+
+        // ---------- summary image preview overlay ----------
+        var pendingImage = null;
+        function showImageOverlay() {
+          if (!pendingImage) return;
+          $("overlayImg").src = pendingImage.objectUrl || pendingImage.dataUrl;
+          $("overlayShareBtn").textContent = "Share";
+          $("imgOverlay").hidden = false;
+          document.body.style.overflow = "hidden";
+        }
+        function hideImageOverlay() {
+          $("imgOverlay").hidden = true;
+          document.body.style.overflow = "";
+          $("overlayImg").removeAttribute("src");
+          if (pendingImage && pendingImage.objectUrl) {
+            URL.revokeObjectURL(pendingImage.objectUrl);
+            pendingImage.objectUrl = null;
+          }
+        }
+        $("overlayCloseBtn").addEventListener("click", hideImageOverlay);
+        $("imgOverlay").addEventListener("click", function (e) {
+          if (e.target === $("imgOverlay")) hideImageOverlay();
+        });
+        $("overlayShareBtn").addEventListener("click", function () {
+          if (!pendingImage) return;
+          var shareBtn = $("overlayShareBtn");
+          function downloadFallback() {
+            var a = document.createElement("a");
+            a.href = pendingImage.objectUrl || pendingImage.dataUrl;
+            a.download = pendingImage.fileName;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            shareBtn.textContent = "Downloaded ✓";
+            setTimeout(function () { shareBtn.textContent = "Share"; }, 2500);
+          }
+          var file = pendingImage.file;
+          if (!file && pendingImage.blob) {
+            try { file = new File([pendingImage.blob], pendingImage.fileName, { type: "image/png" }); pendingImage.file = file; }
+            catch (e) { file = null; }
+          }
+          if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+            navigator.share({ files: [file] }).catch(function (err) {
+              if (err && err.name !== "AbortError") downloadFallback();
+            });
+          } else {
+            downloadFallback();
+          }
+        });
+
+        renderNameFields();
+
+        // If a game was in progress on this phone, pick it right back up.
+        if (restoreGame()) {
+          $("setupView").hidden = true;
+          $("gameView").hidden = false;
+          renderGame();
+        }
+      })();
+    </script>
+  </body>
+</html>
