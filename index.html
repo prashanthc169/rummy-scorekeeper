@@ -2360,7 +2360,7 @@ document.getElementById("homeBtn").onclick=function(){
   localStorage.removeItem=function(k){origRemove(k); if(k===SAVE_KEY){localStorage.removeItem("rummy-sheet-game"); localStorage.removeItem("rummy-sheet-fp"); lastSent="";}};
 })();
 </script>
-<div id="appVersion" style="text-align:center;padding:18px 10px 28px;color:#b3001b;font-weight:700;font-size:13px">Rummy Scorekeeper · Version 2.6</div>
+<div id="appVersion" style="text-align:center;padding:18px 10px 28px;color:#b3001b;font-weight:700;font-size:13px">Rummy Scorekeeper · Version 2.7</div>
 <script>
 (function(){
   try{var d=JSON.parse(localStorage.getItem("rummy-scorekeeper-game-v1")||"null"); if(!d||d.viewMode!=="gamer") localStorage.removeItem("rummy-past-readonly");}catch(e){}
@@ -2373,7 +2373,7 @@ document.getElementById("homeBtn").onclick=function(){
 
 <script>
 (function(){
-  var CURRENT="2.6";
+  var CURRENT="2.7";
   function check(){
     fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){
       if(d&&d.version&&d.version!==CURRENT){location.reload();}
@@ -2401,7 +2401,7 @@ document.getElementById("homeBtn").onclick=function(){
   function claim(){
     var tab=localStorage.getItem("rummy-sheet-game");
     var game=document.getElementById("gameView");
-    if(!tab||!game||game.hidden) return;
+    if(!tab||!game||game.hidden) return; var ho=(localStorage.getItem("rummy-handed-over")||"").split("|"); if(ho[0]===tab&&Date.now()-parseInt(ho[1]||0)<120000){applyLock(false);return;}
     jsonp(BRIDGE+"?lock="+encodeURIComponent(tab)+"&scorer="+encodeURIComponent(scorer),function(x){if(x&&x.ok)applyLock(x.owner);});
   }
   setInterval(claim,20000); setTimeout(claim,2500);
@@ -2455,6 +2455,27 @@ document.getElementById("homeBtn").onclick=function(){
     var url=location.origin+location.pathname+"?game="+encodeURIComponent(tab);
     if(navigator.share)navigator.share({title:"Rummy game",url:url}).catch(function(){});
     else if(navigator.clipboard)navigator.clipboard.writeText(url).then(function(){b.textContent="✅ Link copied";setTimeout(function(){b.textContent="🔗 Share game";},2000);});
+  };
+  var header=document.getElementById("appHeader"); if(header)header.appendChild(b);
+})();
+</script>
+
+<script>
+(function(){
+  var BRIDGE="https://script.google.com/macros/s/AKfycbz7st4VcL37yrYPHz5DMLVSKZQKI9khZ-GNNWNGqOq1H2kqwl5USowcIA8jL6DoRGhIww/exec";
+  var b=document.createElement("button");b.textContent="↔ Hand over";b.type="button";
+  b.style.cssText="margin-left:8px;padding:7px 12px;border:2px solid #111;border-radius:8px;background:#fff;color:#111;font-weight:800;cursor:pointer";
+  b.onclick=function(){
+    var tab=localStorage.getItem("rummy-sheet-game"), scorer=localStorage.getItem("rummy-scorer-id");
+    if(!tab){alert("No game to hand over.");return;}
+    if(!confirm("Hand over scoring? You become read-only and the other person can score on their device."))return;
+    var img=new Image();img.src=BRIDGE+"?lock="+encodeURIComponent(tab)+"&scorer="+encodeURIComponent(scorer)+"&release=1";
+    var gamer=document.getElementById("gamerViewBtn"); if(gamer)gamer.click();
+    var banner=document.getElementById("lockBanner"); if(banner){banner.hidden=false;banner.textContent="↔ Scoring handed over — you are read-only";}
+    var btn=document.getElementById("scorerViewBtn"); if(btn){btn.disabled=true;btn.textContent="Scoring locked";btn.style.opacity=".45";}
+    // stop reclaiming: change scorer id so heartbeat no longer matches old owner claim
+    localStorage.setItem("rummy-scorer-id","s"+Date.now()+Math.floor(Math.random()*1e9));
+    localStorage.setItem("rummy-handed-over",tab+"|"+Date.now());
   };
   var header=document.getElementById("appHeader"); if(header)header.appendChild(b);
 })();
