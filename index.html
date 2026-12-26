@@ -2485,13 +2485,14 @@ document.getElementById("homeBtn").onclick=function(){
         rounds:d.rounds.length,status:d.declared?"finished":"in progress"})}).catch(function(){lastSent="";});
     }catch(e){}
   }
+  setTimeout(send,1500); setInterval(send,15000);
   var orig=localStorage.setItem.bind(localStorage);
   localStorage.setItem=function(k,v){orig(k,v); if(k===SAVE_KEY){clearTimeout(timer); timer=setTimeout(send,800);}};
   var origRemove=localStorage.removeItem.bind(localStorage);
   localStorage.removeItem=function(k){origRemove(k); if(k===SAVE_KEY){localStorage.removeItem("rummy-sheet-game"); localStorage.removeItem("rummy-sheet-fp"); lastSent="";}};
 })();
 </script>
-<div id="appVersion" style="text-align:center;padding:18px 10px 28px;color:#b3001b;font-weight:700;font-size:13px">Rummy Scorekeeper · Version 5.1</div>
+<div id="appVersion" style="text-align:center;padding:18px 10px 28px;color:#b3001b;font-weight:700;font-size:13px">Rummy Scorekeeper · Version 5.2</div>
 <script>
 (function(){
   try{var d=JSON.parse(localStorage.getItem("rummy-scorekeeper-game-v1")||"null"); if(!d||d.viewMode!=="gamer") localStorage.removeItem("rummy-past-readonly");}catch(e){}
@@ -2504,7 +2505,7 @@ document.getElementById("homeBtn").onclick=function(){
 
 <script>
 (function(){
-  var CURRENT="5.1";
+  var CURRENT="5.2";
   function check(){
     fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){
       if(d&&d.version&&d.version!==CURRENT){location.replace(location.pathname+"?v="+d.version);}
@@ -2549,7 +2550,7 @@ document.getElementById("homeBtn").onclick=function(){
   if(!tab||sessionStorage.getItem("rummy-joined")===tab) return;
   var BRIDGE="https://script.google.com/macros/s/AKfycbz7st4VcL37yrYPHz5DMLVSKZQKI9khZ-GNNWNGqOq1H2kqwl5USowcIA8jL6DoRGhIww/exec";
   var n="jn"+Date.now(); window[n]=function(dd){
-    if(!dd.ok)return; var rows=dd.rows,meta=rows[0]||[],head=rows[1]||[];
+    if(!dd.ok){ if(!sessionStorage.getItem("rummy-join-retry")){sessionStorage.setItem("rummy-join-retry","1"); setTimeout(function(){location.reload();},3000);} else alert("Game not found yet — ask the scorer to open the game and tap Share again, then reopen this link."); return; } var rows=dd.rows,meta=rows[0]||[],head=rows[1]||[];
     var players=head.slice(1).filter(function(x){return String(x).trim()!=="";});
     var rounds=[],total=null,reentry=null,fee=0,par=500;
     meta.forEach(function(c,i){if(String(c)==="Par")par=parseInt(meta[i+1])||500;});
