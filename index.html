@@ -1049,7 +1049,7 @@ document.getElementById("homeBtn").onclick=function(){
           }
           var url = inGame ? location.origin + location.pathname + "?g=" + encodeURIComponent(gid)
                            : location.origin + location.pathname;
-          var text = inGame ? "Live rummy game — view scores: " + url : "Rummy Scorekeeper: " + url;
+          var text = inGame ? "Live rummy game — view scores:" : "Rummy Scorekeeper:";
           function done(){ copyBtn.textContent = "✅ Link copied"; setTimeout(function(){copyBtn.textContent="🔗 Share";},2500); }
           if (navigator.share) {
             navigator.share({ title: "Rummy Scorekeeper", text: text, url: url }).catch(function(err){
@@ -2472,7 +2472,7 @@ document.getElementById("homeBtn").onclick=function(){
   localStorage.removeItem=function(k){origRemove(k); if(k===SAVE_KEY){localStorage.removeItem("rummy-sheet-game"); localStorage.removeItem("rummy-sheet-fp"); lastSent="";}};
 })();
 </script>
-<div id="appVersion" style="text-align:center;padding:18px 10px 28px;color:#b3001b;font-weight:700;font-size:13px">Rummy Scorekeeper · Version 4.6</div>
+<div id="appVersion" style="text-align:center;padding:18px 10px 28px;color:#b3001b;font-weight:700;font-size:13px">Rummy Scorekeeper · Version 4.7</div>
 <script>
 (function(){
   try{var d=JSON.parse(localStorage.getItem("rummy-scorekeeper-game-v1")||"null"); if(!d||d.viewMode!=="gamer") localStorage.removeItem("rummy-past-readonly");}catch(e){}
@@ -2485,7 +2485,7 @@ document.getElementById("homeBtn").onclick=function(){
 
 <script>
 (function(){
-  var CURRENT="4.6";
+  var CURRENT="4.7";
   function check(){
     fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){
       if(d&&d.version&&d.version!==CURRENT){location.replace(location.pathname+"?v="+d.version);}
@@ -2582,7 +2582,7 @@ document.getElementById("homeBtn").onclick=function(){
       document.body.removeChild(ta);
       if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(copied,copied);else copied();
     }
-    if(navigator.share)navigator.share({title:"Rummy game",text:"Live rummy game: "+url,url:url}).catch(copyFallback);
+    if(navigator.share)navigator.share({title:"Rummy game",text:"Live rummy game — view scores:",url:url}).catch(copyFallback);
     else copyFallback();
   };
   var header=document.getElementById("appHeader"); if(header)header.appendChild(b);
