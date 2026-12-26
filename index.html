@@ -511,6 +511,7 @@
 .game-top{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch}
 .game-top .chip,.game-top button{width:100%;justify-content:center;text-align:center;box-sizing:border-box;margin:0!important}
 .game-top .spacer{display:none}
+#changeParBtn,#addPlayerBtn,#declareBtn,#undoBtn,#newGameBtn,#endGameBtn,#deleteGameBtn{display:none!important}
 #appHeader{justify-content:flex-start}
 #appHeader button{white-space:nowrap}
 </style>
@@ -2490,7 +2491,7 @@ document.getElementById("homeBtn").onclick=function(){
   localStorage.removeItem=function(k){origRemove(k); if(k===SAVE_KEY){localStorage.removeItem("rummy-sheet-game"); localStorage.removeItem("rummy-sheet-fp"); lastSent="";}};
 })();
 </script>
-<div id="appVersion" style="text-align:center;padding:18px 10px 28px;color:#b3001b;font-weight:700;font-size:13px">Rummy Scorekeeper · Version 5.0</div>
+<div id="appVersion" style="text-align:center;padding:18px 10px 28px;color:#b3001b;font-weight:700;font-size:13px">Rummy Scorekeeper · Version 5.1</div>
 <script>
 (function(){
   try{var d=JSON.parse(localStorage.getItem("rummy-scorekeeper-game-v1")||"null"); if(!d||d.viewMode!=="gamer") localStorage.removeItem("rummy-past-readonly");}catch(e){}
@@ -2503,7 +2504,7 @@ document.getElementById("homeBtn").onclick=function(){
 
 <script>
 (function(){
-  var CURRENT="5.0";
+  var CURRENT="5.1";
   function check(){
     fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){
       if(d&&d.version&&d.version!==CURRENT){location.replace(location.pathname+"?v="+d.version);}
