@@ -716,14 +716,25 @@ document.getElementById("homeBtn").onclick=function(){
           <span class="chip accent">Par <b id="parChip">500</b></span>
           <span class="chip accent">Pot <b id="potChip">$0</b></span>
           <span class="chip">Entry <b id="feeChip">$0</b></span>
-          <button type="button" class="btn-ghost scorer-only" id="changeParBtn">Change par</button>
-          <button type="button" class="btn-ghost scorer-only" id="addPlayerBtn">Add player</button>
+          <select id="configSelect" class="scorer-only" style="grid-column:1/-1;width:100%;padding:13px;border:2px solid #b3001b;border-radius:12px;background:#fff;color:#111;font-weight:800;font-size:16px">
+            <option value="">⚙️ Change game configuration</option>
+            <option value="changeParBtn">Change par</option>
+            <option value="addPlayerBtn">Add player</option>
+            <option value="declareBtn">Declare winner</option>
+            <option value="undoBtn">Undo round</option>
+            <option value="handOver">↔ Hand over scoring</option>
+            <option value="newGameBtn">New game</option>
+            <option value="endGameBtn">End game</option>
+            <option value="deleteGameBtn">Delete game</option>
+          </select>
+          <button type="button" class="btn-ghost scorer-only" id="changeParBtn" hidden>Change par</button>
+          <button type="button" class="btn-ghost scorer-only" id="addPlayerBtn" hidden>Add player</button>
           <span class="spacer"></span>
-          <button type="button" class="btn-declare scorer-only" id="declareBtn">Declare winner</button>
-          <button type="button" class="btn-ghost scorer-only" id="undoBtn">Undo round</button>
-          <button type="button" class="btn-ghost scorer-only" id="newGameBtn">New game</button>
-          <button type="button" class="btn-ghost scorer-only" id="endGameBtn">End game</button>
-          <button type="button" class="btn-ghost scorer-only" id="deleteGameBtn" style="color:#b3001b;border-color:#b3001b">Delete game</button>
+          <button type="button" class="btn-declare scorer-only" id="declareBtn" hidden>Declare winner</button>
+          <button type="button" class="btn-ghost scorer-only" id="undoBtn" hidden>Undo round</button>
+          <button type="button" class="btn-ghost scorer-only" id="newGameBtn" hidden>New game</button>
+          <button type="button" class="btn-ghost scorer-only" id="endGameBtn" hidden>End game</button>
+          <button type="button" class="btn-ghost scorer-only" id="deleteGameBtn" hidden style="color:#b3001b;border-color:#b3001b">Delete game</button>
         </div>
 
         <div class="card par-edit scorer-only" id="parEditPanel" hidden>
@@ -2479,7 +2490,7 @@ document.getElementById("homeBtn").onclick=function(){
   localStorage.removeItem=function(k){origRemove(k); if(k===SAVE_KEY){localStorage.removeItem("rummy-sheet-game"); localStorage.removeItem("rummy-sheet-fp"); lastSent="";}};
 })();
 </script>
-<div id="appVersion" style="text-align:center;padding:18px 10px 28px;color:#b3001b;font-weight:700;font-size:13px">Rummy Scorekeeper · Version 4.9</div>
+<div id="appVersion" style="text-align:center;padding:18px 10px 28px;color:#b3001b;font-weight:700;font-size:13px">Rummy Scorekeeper · Version 5.0</div>
 <script>
 (function(){
   try{var d=JSON.parse(localStorage.getItem("rummy-scorekeeper-game-v1")||"null"); if(!d||d.viewMode!=="gamer") localStorage.removeItem("rummy-past-readonly");}catch(e){}
@@ -2492,7 +2503,7 @@ document.getElementById("homeBtn").onclick=function(){
 
 <script>
 (function(){
-  var CURRENT="4.9";
+  var CURRENT="5.0";
   function check(){
     fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){
       if(d&&d.version&&d.version!==CURRENT){location.replace(location.pathname+"?v="+d.version);}
@@ -2630,7 +2641,7 @@ document.getElementById("homeBtn").onclick=function(){
       sg.textContent=/^\d{8}-[A-Z0-9]{6}$/.test(gid)?(location.origin+location.pathname+"?g="+gid):"tap 🔗 Share game for its live link";}
     document.querySelectorAll("#appHeader button").forEach(function(b){
       if(b.textContent.indexOf("Share game")>=0) b.style.display="none";
-      if(b.textContent.indexOf("Hand over")>=0){var gt=document.querySelector(".game-top"); if(gt&&b.parentNode!==gt)gt.appendChild(b); b.className="btn-ghost scorer-only"; b.style.cssText=""; b.style.display=(inGame&&!declared&&!past)?"":"none";}
+      if(b.textContent.indexOf("Hand over")>=0){var gt=document.querySelector(".game-top"); if(gt&&b.parentNode!==gt)gt.appendChild(b); b.className="btn-ghost scorer-only"; b.style.cssText=""; b.style.display="none";}
     });
   }
   setInterval(sync,500); sync();
@@ -2656,6 +2667,18 @@ document.addEventListener("keydown",function(e){
   });
   var idx=inputs.indexOf(el);
   if(idx>=0 && idx<inputs.length-1){e.preventDefault();inputs[idx+1].focus();inputs[idx+1].select&&inputs[idx+1].select();}
+});
+</script>
+<script>
+document.addEventListener("change",function(e){
+  if(e.target.id!=="configSelect")return;
+  var v=e.target.value; e.target.value="";
+  if(!v)return;
+  if(v==="handOver"){
+    var hb=[].slice.call(document.querySelectorAll(".game-top button")).find(function(b){return b.textContent.indexOf("Hand over")>=0;});
+    if(hb)hb.click(); return;
+  }
+  var btn=document.getElementById(v); if(btn)btn.click();
 });
 </script>
 </body>
