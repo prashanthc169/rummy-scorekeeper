@@ -805,6 +805,7 @@ document.getElementById("homeBtn").onclick=function(){
           <div class="entry-grid" id="entryGrid"></div>
           <p class="entry-note">Enter each player's points for this round. A blank box counts as 0 — but only the round winner can score 0. A player who is over par is knocked out: their box stays locked and they score nothing until they re-enter.</p>
           <button type="button" class="btn-primary" id="addRoundBtn">Save round 1</button>
+          <button type="button" class="btn-ghost" id="undoRoundBtn">Undo last round</button>
         </div>
 
         <div class="card history-wrap">
@@ -1119,6 +1120,9 @@ document.getElementById("homeBtn").onclick=function(){
             var v = nameInputs[i].value.trim();
             names.push(v || ("Player " + (i + 1)));
           }
+          var seen={}, dup=null;
+          names.forEach(function(n){var k=n.toLowerCase(); if(seen[k]) dup=n; seen[k]=1;});
+          if (dup) { alert("Two players can't have the same name: " + dup); return; }
           var par = parseInt($("parInput").value, 10);
           if (isNaN(par) || par < 10) par = 500;
           var fee = parseFloat($("feeInput").value);
@@ -1357,6 +1361,16 @@ document.getElementById("homeBtn").onclick=function(){
             if (out) input.title = name + " is over par — re-enter to play again";
             div.appendChild(label);
             div.appendChild(input);
+            if (!out) {
+              var chips=document.createElement("div"); chips.style.cssText="display:flex;gap:4px;margin-top:4px";
+              [0,20,40,80].forEach(function(val){
+                var b=document.createElement("button"); b.type="button"; b.textContent=val;
+                b.style.cssText="flex:1;padding:4px 0;border:1px solid #b3001b;border-radius:999px;background:#fff;color:#b3001b;font-weight:700";
+                b.addEventListener("click",function(){input.value=val;input.classList.remove("invalid");});
+                chips.appendChild(b);
+              });
+              div.appendChild(chips);
+            }
             grid.appendChild(div);
           });
           $("entryErr").textContent = "";
@@ -1417,6 +1431,7 @@ document.getElementById("homeBtn").onclick=function(){
               .filter(function (i) { return i !== pi; });
             target = Math.min.apply(null, others.map(function (i) { return t[i]; })) + 1;
           }
+          if ((state.reentries[pi]||0) >= 5) { alert(state.players[pi] + " has already re-entered 5 times — re-entry limit reached."); return; }
           if (!confirm("Re-enter " + state.players[pi] + "? They come back in at " + target + " pts" + (state.entryFee > 0 ? " and pay " + money(state.entryFee) : "") + ".")) return;
           state.offsets[pi] += target - t[pi];
           state.reentries[pi] = (state.reentries[pi] || 0) + 1;
@@ -1603,6 +1618,11 @@ document.getElementById("homeBtn").onclick=function(){
           reenter(parseInt(btn.getAttribute("data-reenter"), 10));
         });
 
+        $("undoRoundBtn").addEventListener("click", function () {
+          if (!state.rounds.length) return;
+          if (!confirm("Undo round " + state.rounds.length + "? Its scores will be removed.")) return;
+          state.rounds.pop(); state.satOut.pop(); state.declared=false; renderGame();
+        });
         $("addRoundBtn").addEventListener("click", function () {
           // Belt and braces: never accept a round while the one-winner
           // prompt is undecided (the button is disabled then anyway).
@@ -1624,8 +1644,9 @@ document.getElementById("homeBtn").onclick=function(){
             // their total does not move until they re-enter.
             if (outFlags[i]) { round.push(0); continue; }
             var raw = $("score" + i).value.trim();
-            if (raw === "") { round.push(0); continue; }
+            if (raw === "") { $("entryErr").textContent = "Enter a score for " + state.players[i] + " — blank isn't allowed (0 only for the round winner)."; $("score"+i).focus(); return; }
             var v = Number(raw);
+            if (v < 0 || v > 80) { $("entryErr").textContent = state.players[i] + "'s score must be between 0 and 80 (full count)."; $("score"+i).focus(); $("score"+i).select(); return; }
             if (!isFinite(v) || Math.floor(v) !== v) {
               $("entryErr").textContent = "Scores must be whole numbers — check " + state.players[i] + "'s score.";
               $("score" + i).focus();
@@ -1768,6 +1789,8 @@ document.getElementById("homeBtn").onclick=function(){
         }
         declareBtn.addEventListener("click", function () {
           if (state.rounds.length === 0) return;
+          var tt = totals(), low = Math.min.apply(null, tt);
+          if (tt.filter(function(x){return x===low;}).length > 1) { alert("Lowest score is tied at " + low + " — play a tie-break round before declaring a winner."); return; }
           if (declareBtn.dataset.armed === "1") {
             clearTimeout(declareArmTimer);
             resetDeclareBtn();
@@ -1980,7 +2003,12 @@ document.getElementById("homeBtn").onclick=function(){
             done = true;
             if (save) {
               var v = Number(input.value);
-              if (isFinite(v) && Math.floor(v) === v) state.rounds[r][p] = v;
+              if (isFinite(v) && Math.floor(v) === v && v >= 0 && v <= 80) {
+                var trial = state.rounds[r].slice(); trial[p] = v;
+                var zeros = trial.filter(function(x,j){return x===0 && !(state.satOut[r]&&state.satOut[r][j]);}).length;
+                if (zeros === 1) state.rounds[r][p] = v;
+                else alert("Edit not saved — exactly one player must score 0 in a round.");
+              } else alert("Edit not saved — score must be a whole number between 0 and 80.");
             }
             renderGame();
           }
@@ -2370,7 +2398,7 @@ document.getElementById("homeBtn").onclick=function(){
   localStorage.removeItem=function(k){origRemove(k); if(k===SAVE_KEY){localStorage.removeItem("rummy-sheet-game"); localStorage.removeItem("rummy-sheet-fp"); lastSent="";}};
 })();
 </script>
-<div id="appVersion" style="text-align:center;padding:18px 10px 28px;color:#b3001b;font-weight:700;font-size:13px">Rummy Scorekeeper · Version 3.4</div>
+<div id="appVersion" style="text-align:center;padding:18px 10px 28px;color:#b3001b;font-weight:700;font-size:13px">Rummy Scorekeeper · Version 3.5</div>
 <script>
 (function(){
   try{var d=JSON.parse(localStorage.getItem("rummy-scorekeeper-game-v1")||"null"); if(!d||d.viewMode!=="gamer") localStorage.removeItem("rummy-past-readonly");}catch(e){}
@@ -2383,7 +2411,7 @@ document.getElementById("homeBtn").onclick=function(){
 
 <script>
 (function(){
-  var CURRENT="3.4";
+  var CURRENT="3.5";
   function check(){
     fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){
       if(d&&d.version&&d.version!==CURRENT){location.replace(location.pathname+"?v="+d.version);}
