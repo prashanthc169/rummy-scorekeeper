@@ -1226,7 +1226,7 @@ document.getElementById("homeBtn").onclick=function(){
             else if (z === "danger") badge = '<span class="badge danger">Danger</span>';
             else if (z === "warn") badge = '<span class="badge warn">Closing in</span>';
             if (isLeader) badge += '<span class="badge leader">Leading</span>';
-            if (!readOnly && pi === dealer) badge += '<span class="badge dealer">Deals next</span>';
+            if (!readOnly && pi === dealer) badge += '<span class="badge dealer">Dealer</span>';
             var subRight = z === "out"
               ? (t[pi] - state.par) + " over par"
               : left + " pts from par";
@@ -2492,7 +2492,7 @@ document.getElementById("homeBtn").onclick=function(){
   localStorage.removeItem=function(k){origRemove(k); if(k===SAVE_KEY){localStorage.removeItem("rummy-sheet-game"); localStorage.removeItem("rummy-sheet-fp"); lastSent="";}};
 })();
 </script>
-<div id="appVersion" style="text-align:center;padding:18px 10px 28px;color:#b3001b;font-weight:700;font-size:13px">Rummy Scorekeeper · Version 5.3</div>
+<div id="appVersion" style="text-align:center;padding:18px 10px 28px;color:#b3001b;font-weight:700;font-size:13px">Rummy Scorekeeper · Version 5.4</div>
 <script>
 (function(){
   try{var d=JSON.parse(localStorage.getItem("rummy-scorekeeper-game-v1")||"null"); if(!d||d.viewMode!=="gamer") localStorage.removeItem("rummy-past-readonly");}catch(e){}
@@ -2505,7 +2505,7 @@ document.getElementById("homeBtn").onclick=function(){
 
 <script>
 (function(){
-  var CURRENT="5.3";
+  var CURRENT="5.4";
   function check(){
     fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){
       if(d&&d.version&&d.version!==CURRENT){location.replace(location.pathname+"?v="+d.version);}
