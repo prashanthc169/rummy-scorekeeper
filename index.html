@@ -715,6 +715,8 @@ document.getElementById("homeBtn").onclick=function(){
           <button type="button" class="btn-declare scorer-only" id="declareBtn">Declare winner</button>
           <button type="button" class="btn-ghost scorer-only" id="undoBtn">Undo round</button>
           <button type="button" class="btn-ghost scorer-only" id="newGameBtn">New game</button>
+          <button type="button" class="btn-ghost scorer-only" id="endGameBtn">End game</button>
+          <button type="button" class="btn-ghost scorer-only" id="deleteGameBtn" style="color:#b3001b;border-color:#b3001b">Delete game</button>
         </div>
 
         <div class="card par-edit scorer-only" id="parEditPanel" hidden>
@@ -1943,6 +1945,24 @@ document.getElementById("homeBtn").onclick=function(){
           window.scrollTo(0, 0);
         });
 
+        $("endGameBtn").addEventListener("click", function () {
+          if (!confirm("End this game now? Winner(s) will be declared from current scores.")) return;
+          state.declared = true; state.bannerDismissedAt = -1; renderGame();
+          $("winnerBanner").scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+        $("deleteGameBtn").addEventListener("click", function () {
+          if (!confirm("Delete this game completely? Scores and its saved tab will be removed. This cannot be undone.")) return;
+          var tab = localStorage.getItem("rummy-sheet-game");
+          if (tab) {
+            var img = new Image();
+            img.src = "https://script.google.com/macros/s/AKfycbz7st4VcL37yrYPHz5DMLVSKZQKI9khZ-GNNWNGqOq1H2kqwl5USowcIA8jL6DoRGhIww/exec?delete=" + encodeURIComponent(tab);
+          }
+          clearSavedGame();
+          localStorage.removeItem("rummy-sheet-game");
+          localStorage.removeItem("rummy-sheet-fp");
+          localStorage.removeItem("rummy-past-readonly");
+          location.href = location.pathname;
+        });
         var newGameBtn = $("newGameBtn");
         var armTimer = null;
         newGameBtn.addEventListener("click", function () {
@@ -2439,7 +2459,7 @@ document.getElementById("homeBtn").onclick=function(){
   localStorage.removeItem=function(k){origRemove(k); if(k===SAVE_KEY){localStorage.removeItem("rummy-sheet-game"); localStorage.removeItem("rummy-sheet-fp"); lastSent="";}};
 })();
 </script>
-<div id="appVersion" style="text-align:center;padding:18px 10px 28px;color:#b3001b;font-weight:700;font-size:13px">Rummy Scorekeeper · Version 4.1</div>
+<div id="appVersion" style="text-align:center;padding:18px 10px 28px;color:#b3001b;font-weight:700;font-size:13px">Rummy Scorekeeper · Version 4.2</div>
 <script>
 (function(){
   try{var d=JSON.parse(localStorage.getItem("rummy-scorekeeper-game-v1")||"null"); if(!d||d.viewMode!=="gamer") localStorage.removeItem("rummy-past-readonly");}catch(e){}
@@ -2452,7 +2472,7 @@ document.getElementById("homeBtn").onclick=function(){
 
 <script>
 (function(){
-  var CURRENT="4.1";
+  var CURRENT="4.2";
   function check(){
     fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){
       if(d&&d.version&&d.version!==CURRENT){location.replace(location.pathname+"?v="+d.version);}
