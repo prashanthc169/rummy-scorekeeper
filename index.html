@@ -507,6 +507,13 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Rummy">
 <meta name="mobile-web-app-capable" content="yes">
+<style>
+.game-top{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch}
+.game-top .chip,.game-top button{width:100%;justify-content:center;text-align:center;box-sizing:border-box;margin:0!important}
+.game-top .spacer{display:none}
+#appHeader{justify-content:flex-start}
+#appHeader button{white-space:nowrap}
+</style>
 </head>
   <body>
 <header id="appHeader" style="position:sticky;top:0;z-index:50;background:#fff;border-bottom:3px solid #b3001b;padding:10px 14px;display:flex;align-items:center;gap:10px">
@@ -2472,7 +2479,7 @@ document.getElementById("homeBtn").onclick=function(){
   localStorage.removeItem=function(k){origRemove(k); if(k===SAVE_KEY){localStorage.removeItem("rummy-sheet-game"); localStorage.removeItem("rummy-sheet-fp"); lastSent="";}};
 })();
 </script>
-<div id="appVersion" style="text-align:center;padding:18px 10px 28px;color:#b3001b;font-weight:700;font-size:13px">Rummy Scorekeeper · Version 4.7</div>
+<div id="appVersion" style="text-align:center;padding:18px 10px 28px;color:#b3001b;font-weight:700;font-size:13px">Rummy Scorekeeper · Version 4.8</div>
 <script>
 (function(){
   try{var d=JSON.parse(localStorage.getItem("rummy-scorekeeper-game-v1")||"null"); if(!d||d.viewMode!=="gamer") localStorage.removeItem("rummy-past-readonly");}catch(e){}
@@ -2485,7 +2492,7 @@ document.getElementById("homeBtn").onclick=function(){
 
 <script>
 (function(){
-  var CURRENT="4.7";
+  var CURRENT="4.8";
   function check(){
     fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){
       if(d&&d.version&&d.version!==CURRENT){location.replace(location.pathname+"?v="+d.version);}
@@ -2622,8 +2629,8 @@ document.getElementById("homeBtn").onclick=function(){
     if(sg){var tab=localStorage.getItem("rummy-sheet-game")||"";var gid=tab.split(" ")[0];
       sg.textContent=/^\d{8}-[A-Z0-9]{6}$/.test(gid)?(location.origin+location.pathname+"?g="+gid):"tap 🔗 Share game for its live link";}
     document.querySelectorAll("#appHeader button").forEach(function(b){
-      if(b.textContent.indexOf("Share game")>=0) b.style.display=inGame?"":"none";
-      if(b.textContent.indexOf("Hand over")>=0) b.style.display=(inGame&&!declared&&!past)?"":"none";
+      if(b.textContent.indexOf("Share game")>=0) b.style.display="none";
+      if(b.textContent.indexOf("Hand over")>=0){var gt=document.querySelector(".game-top"); if(gt&&b.parentNode!==gt)gt.appendChild(b); b.className="btn-ghost scorer-only"; b.style.cssText=""; b.style.display=(inGame&&!declared&&!past)?"":"none";}
     });
   }
   setInterval(sync,500); sync();
