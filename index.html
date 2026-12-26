@@ -2459,7 +2459,7 @@ document.getElementById("homeBtn").onclick=function(){
   localStorage.removeItem=function(k){origRemove(k); if(k===SAVE_KEY){localStorage.removeItem("rummy-sheet-game"); localStorage.removeItem("rummy-sheet-fp"); lastSent="";}};
 })();
 </script>
-<div id="appVersion" style="text-align:center;padding:18px 10px 28px;color:#b3001b;font-weight:700;font-size:13px">Rummy Scorekeeper · Version 4.2</div>
+<div id="appVersion" style="text-align:center;padding:18px 10px 28px;color:#b3001b;font-weight:700;font-size:13px">Rummy Scorekeeper · Version 4.3</div>
 <script>
 (function(){
   try{var d=JSON.parse(localStorage.getItem("rummy-scorekeeper-game-v1")||"null"); if(!d||d.viewMode!=="gamer") localStorage.removeItem("rummy-past-readonly");}catch(e){}
@@ -2472,7 +2472,7 @@ document.getElementById("homeBtn").onclick=function(){
 
 <script>
 (function(){
-  var CURRENT="4.2";
+  var CURRENT="4.3";
   function check(){
     fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){
       if(d&&d.version&&d.version!==CURRENT){location.replace(location.pathname+"?v="+d.version);}
@@ -2622,6 +2622,19 @@ window.addEventListener("error",function(e){
   if(!t){t=document.createElement("div");t.id="errToast";t.style.cssText="position:fixed;left:14px;right:14px;bottom:18px;z-index:99;background:#b3001b;color:#fff;font-weight:700;padding:13px;border-radius:12px;text-align:center";document.body.appendChild(t);}
   t.textContent="⚠ "+(e.message||"Something went wrong")+" — tap to reload";
   t.onclick=function(){location.replace(location.pathname+"?v="+Date.now());};
+});
+</script>
+<script>
+document.addEventListener("keydown",function(e){
+  if(e.key!=="Enter")return;
+  var el=e.target;
+  if(!el||el.tagName!=="INPUT")return;
+  if(el.id&&el.id.indexOf("score")===0)return; // entry grid handles its own
+  var inputs=[].slice.call(document.querySelectorAll("input")).filter(function(i){
+    return !i.disabled && i.offsetParent!==null && i.type!=="hidden";
+  });
+  var idx=inputs.indexOf(el);
+  if(idx>=0 && idx<inputs.length-1){e.preventDefault();inputs[idx+1].focus();inputs[idx+1].select&&inputs[idx+1].select();}
 });
 </script>
 </body>
