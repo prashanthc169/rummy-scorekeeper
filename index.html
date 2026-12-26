@@ -2360,7 +2360,7 @@ document.getElementById("homeBtn").onclick=function(){
   localStorage.removeItem=function(k){origRemove(k); if(k===SAVE_KEY){localStorage.removeItem("rummy-sheet-game"); localStorage.removeItem("rummy-sheet-fp"); lastSent="";}};
 })();
 </script>
-<div id="appVersion" style="text-align:center;padding:18px 10px 28px;color:#b3001b;font-weight:700;font-size:13px">Rummy Scorekeeper · Version 2.9</div>
+<div id="appVersion" style="text-align:center;padding:18px 10px 28px;color:#b3001b;font-weight:700;font-size:13px">Rummy Scorekeeper · Version 3.0</div>
 <script>
 (function(){
   try{var d=JSON.parse(localStorage.getItem("rummy-scorekeeper-game-v1")||"null"); if(!d||d.viewMode!=="gamer") localStorage.removeItem("rummy-past-readonly");}catch(e){}
@@ -2373,10 +2373,10 @@ document.getElementById("homeBtn").onclick=function(){
 
 <script>
 (function(){
-  var CURRENT="2.9";
+  var CURRENT="3.0";
   function check(){
     fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){
-      if(d&&d.version&&d.version!==CURRENT){location.reload();}
+      if(d&&d.version&&d.version!==CURRENT){location.replace(location.pathname+"?v="+d.version);}
     }).catch(function(){});
   }
   setInterval(check,60000);
@@ -2495,6 +2495,15 @@ document.getElementById("homeBtn").onclick=function(){
   }
   setInterval(sync,500); sync();
 })();
+</script>
+
+<script>
+window.addEventListener("error",function(e){
+  var t=document.getElementById("errToast");
+  if(!t){t=document.createElement("div");t.id="errToast";t.style.cssText="position:fixed;left:14px;right:14px;bottom:18px;z-index:99;background:#b3001b;color:#fff;font-weight:700;padding:13px;border-radius:12px;text-align:center";document.body.appendChild(t);}
+  t.textContent="⚠ "+(e.message||"Something went wrong")+" — tap to reload";
+  t.onclick=function(){location.replace(location.pathname+"?v="+Date.now());};
+});
 </script>
 </body>
 </html>
