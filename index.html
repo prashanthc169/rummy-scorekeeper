@@ -2360,7 +2360,7 @@ document.getElementById("homeBtn").onclick=function(){
   localStorage.removeItem=function(k){origRemove(k); if(k===SAVE_KEY){localStorage.removeItem("rummy-sheet-game"); localStorage.removeItem("rummy-sheet-fp"); lastSent="";}};
 })();
 </script>
-<div id="appVersion" style="text-align:center;padding:18px 10px 28px;color:#b3001b;font-weight:700;font-size:13px">Rummy Scorekeeper · Version 2.7</div>
+<div id="appVersion" style="text-align:center;padding:18px 10px 28px;color:#b3001b;font-weight:700;font-size:13px">Rummy Scorekeeper · Version 2.8</div>
 <script>
 (function(){
   try{var d=JSON.parse(localStorage.getItem("rummy-scorekeeper-game-v1")||"null"); if(!d||d.viewMode!=="gamer") localStorage.removeItem("rummy-past-readonly");}catch(e){}
@@ -2373,7 +2373,7 @@ document.getElementById("homeBtn").onclick=function(){
 
 <script>
 (function(){
-  var CURRENT="2.7";
+  var CURRENT="2.8";
   function check(){
     fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){
       if(d&&d.version&&d.version!==CURRENT){location.reload();}
@@ -2478,6 +2478,19 @@ document.getElementById("homeBtn").onclick=function(){
     localStorage.setItem("rummy-handed-over",tab+"|"+Date.now());
   };
   var header=document.getElementById("appHeader"); if(header)header.appendChild(b);
+})();
+</script>
+
+<script>
+(function(){
+  function sync(){
+    var game=document.getElementById("gameView");
+    var inGame=game&&!game.hidden;
+    document.querySelectorAll("#appHeader button").forEach(function(b){
+      if(b.textContent.indexOf("Share game")>=0||b.textContent.indexOf("Hand over")>=0) b.style.display=inGame?"":"none";
+    });
+  }
+  setInterval(sync,500); sync();
 })();
 </script>
 </body>
