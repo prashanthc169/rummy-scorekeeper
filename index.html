@@ -1541,7 +1541,10 @@ document.getElementById("homeBtn").onclick=function(){
           if (!state.declared) return null;
           var min = Math.min.apply(null, t);
           var winners = [];
-          t.forEach(function (v, i) { if (v === min) winners.push(i); });
+          var under = [];
+          t.forEach(function (v, i) { if (v < state.par) under.push(i); });
+          if (crossed && under.length >= 1 && under.length <= 2) winners = under;
+          else t.forEach(function (v, i) { if (v === min) winners.push(i); });
           var pot = potTotal();
           return {
             crossed: crossed,
@@ -1561,7 +1564,7 @@ document.getElementById("homeBtn").onclick=function(){
           var title, sub;
           if (res.winners.length > 1) {
             title = "🏆 " + names.join(" & ") + " share the win";
-            sub = "Tied for the lowest score at " + res.min + " points · Par " + state.par;
+            sub = "Both still under par " + state.par + " · Lowest score " + res.min + " points";
             if (state.entryFee > 0) {
               sub += "<br>Pot " + money(res.pot) + " split — " + money(res.share) + " each";
             }
@@ -1591,11 +1594,11 @@ document.getElementById("homeBtn").onclick=function(){
           }
           var names = res.winners.map(function (i) { return state.players[i]; });
           $("winnerTitle").textContent = res.winners.length > 1
-            ? "It's a tie!"
+            ? names.join(" & ") + " win!"
             : names[0] + " wins!";
           var parts = [];
           if (res.winners.length > 1) {
-            parts.push(names.join(" and ") + " share the lowest score at " + res.min + " points.");
+            parts.push(names.join(" and ") + " are declared winners — both still under par " + state.par + ".");
           } else {
             parts.push(names[0] + " takes it with the lowest score — " + res.min + " points.");
           }
@@ -1789,8 +1792,14 @@ document.getElementById("homeBtn").onclick=function(){
         }
         declareBtn.addEventListener("click", function () {
           if (state.rounds.length === 0) return;
-          var tt = totals(), low = Math.min.apply(null, tt);
-          if (tt.filter(function(x){return x===low;}).length > 1) { alert("Lowest score is tied at " + low + " — play a tie-break round before declaring a winner."); return; }
+          var tt = totals();
+          var underNames = state.players.filter(function(_,i){return tt[i] < state.par;});
+          if (underNames.length === 2 && tt.some(function(x){return x >= state.par;})) {
+            if (!confirm("Declare both " + underNames.join(" and ") + " as winners? They are the only players who have not crossed par " + state.par + ".")) return;
+            state.declared = true; state.bannerDismissedAt = -1; renderGame();
+            $("winnerBanner").scrollIntoView({ behavior: "smooth", block: "center" });
+            return;
+          }
           if (declareBtn.dataset.armed === "1") {
             clearTimeout(declareArmTimer);
             resetDeclareBtn();
@@ -2398,7 +2407,7 @@ document.getElementById("homeBtn").onclick=function(){
   localStorage.removeItem=function(k){origRemove(k); if(k===SAVE_KEY){localStorage.removeItem("rummy-sheet-game"); localStorage.removeItem("rummy-sheet-fp"); lastSent="";}};
 })();
 </script>
-<div id="appVersion" style="text-align:center;padding:18px 10px 28px;color:#b3001b;font-weight:700;font-size:13px">Rummy Scorekeeper · Version 3.5</div>
+<div id="appVersion" style="text-align:center;padding:18px 10px 28px;color:#b3001b;font-weight:700;font-size:13px">Rummy Scorekeeper · Version 3.6</div>
 <script>
 (function(){
   try{var d=JSON.parse(localStorage.getItem("rummy-scorekeeper-game-v1")||"null"); if(!d||d.viewMode!=="gamer") localStorage.removeItem("rummy-past-readonly");}catch(e){}
@@ -2411,7 +2420,7 @@ document.getElementById("homeBtn").onclick=function(){
 
 <script>
 (function(){
-  var CURRENT="3.5";
+  var CURRENT="3.6";
   function check(){
     fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){
       if(d&&d.version&&d.version!==CURRENT){location.replace(location.pathname+"?v="+d.version);}
